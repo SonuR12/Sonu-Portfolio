@@ -58,7 +58,7 @@ export const fetchRepositories = async (username: string): Promise<Repository[]>
   try {
     const res = await fetch(`https://api.github.com/users/${username}/repos`)
     const data = await res.json()
-    const excluded = ["AA-port", "old-project", "test-repo"]
+    const excluded = ["AA-port", "old-project", "test-repo",]
     return data.filter((repo: Repository) => !excluded.includes(repo.name))
   } catch (err) {
     console.error("Error fetching repos:", err)
