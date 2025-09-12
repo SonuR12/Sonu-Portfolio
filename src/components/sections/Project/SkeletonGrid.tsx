@@ -8,7 +8,7 @@ export default function ProjectSkeleton() {
   const skeletonCards = Array.from({ length: 6 }, (_, i) => i)
 
   return (
-    <section className="py-0 px-4 bg-gradient-to-b from-white via-neutral-50/40 to-green-50/20 dark:from-neutral-950 dark:via-neutral-900 dark:to-green-950/20 min-h-screen">
+    <section className="py-0 px-4 bg-gradient-to-b from-white via-neutral-50/40 to-violet-50/20 dark:from-neutral-950 dark:via-neutral-900 dark:to-violet-950/20 min-h-screen">
       {/* Skeleton Title */}
       <div className="pb-5">
         <div className="h-10 md:h-12 w-48 bg-gradient-to-r from-neutral-200 to-neutral-300 dark:from-neutral-700 dark:to-neutral-600 rounded-lg animate-pulse" />
@@ -20,7 +20,7 @@ export default function ProjectSkeleton() {
           {skeletonCards.map((index) => (
             <Card
               key={index}
-              className="group relative h-78 pt-0 gap-2 overflow-hidden shadow-lg rounded-xl border border-neutral-200 dark:border-neutral-800 bg-gradient-to-br from-white via-neutral-100 to-green-50 dark:from-neutral-900 dark:via-neutral-800 dark:to-green-900"
+              className="group relative h-78 pt-0 gap-2 overflow-hidden shadow-lg rounded-xl border border-neutral-200 dark:border-neutral-800 bg-gradient-to-br from-white via-neutral-100 to-violet-50 dark:from-neutral-900 dark:via-neutral-800 dark:to-violet-900"
             >
               {/* Skeleton Image */}
               <div className="relative w-full h-40 bg-gradient-to-br from-neutral-100 to-neutral-50 dark:from-neutral-800 dark:to-neutral-900 animate-pulse">
