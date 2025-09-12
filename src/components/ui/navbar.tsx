@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ThemeToggle } from "./theme-toggler";
 
 const navItems = [
   { name: "Home", href: "#home" },
@@ -100,6 +101,9 @@ const Navbar = () => {
                   </motion.button>
                 );
               })}
+              <div className="ml-2 pl-2 border-l border-violet-200 dark:border-violet-700">
+                <ThemeToggle />
+              </div>
             </div>
 
             {/* Mobile Navigation */}
@@ -122,7 +126,9 @@ const Navbar = () => {
                 <motion.div
                   className="w-3 h-[2px] bg-primary rounded"
                   initial={false}
-                  animate={isOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+                  animate={
+                    isOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }
+                  }
                 />
               </button>
 
