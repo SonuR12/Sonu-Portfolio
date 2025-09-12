@@ -31,7 +31,7 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-            onClick={() => setActive(null)} // close when clicking backdrop
+            onClick={() => setActive(null)}
           />
         )}
       </AnimatePresence>
@@ -40,29 +40,28 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
         {active && (
           <div
             className="fixed inset-0 grid place-items-center z-50 p-4"
-            onClick={() => setActive(null)} // close when clicking outside modal area
+            onClick={() => setActive(null)}
           >
             <motion.div
               layoutId={`card-${active.id}-${id}`}
               role="dialog"
               aria-modal="true"
-              className="w-full max-w-2xl bg-white dark:bg-neutral-900 rounded-2xl shadow-xl overflow-hidden border border-neutral-200 dark:border-neutral-800 relative"
+              className="w-full max-w-2xl bg-white/60 dark:bg-primary/20 rounded-2xl shadow-xl overflow-hidden border border-neutral-200 dark:border-neutral-800 relative"
               initial={{ opacity: 0, y: 18, scale: 0.995 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.985 }}
               transition={{
-                // entrance uses a gentle spring for a lively feel; exit is slightly quicker and smoother
                 opacity: { duration: 0.16 },
                 y: { type: "spring", stiffness: 360, damping: 30 },
                 scale: { type: "spring", stiffness: 260, damping: 28 },
               }}
-              onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside modal
+              onClick={(e) => e.stopPropagation()}
             >
               <Button
                 onClick={() => setActive(null)}
                 variant="ghost"
                 size="icon"
-                className="absolute top-4 right-4 bg-red-100 hover:bg-red-200 text-red-600 hover:text-red-600 rounded-full shadow-sm cursor-pointer"
+                className="absolute top-4 right-4 bg-violet-100 hover:bg-violet-200 dark:hover:bg-violet-200 text-violet-600 hover:text-violet-700 rounded-full shadow-sm cursor-pointer"
               >
                 <IoClose size={22} />
               </Button>
@@ -74,7 +73,7 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
                   <span className="inline-block px-2.5 py-0.5 text-xs rounded-full bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300 font-semibold shadow-sm">
                     {active.language || "Unknown"}
                   </span>
-                  <div className="flex items-center text-xs text-neutral-500 dark:text-neutral-400 gap-3">
+                  <div className="flex items-center text-xs text-neutral-900 dark:text-neutral-400 gap-3">
                     <span className="flex items-center gap-1">
                       Created: {new Date(active.created_at).toLocaleDateString()}
                     </span>
@@ -88,11 +87,11 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
                   {readme ? (
                     <div className="relative">
                       <div
-                        className={`prose prose-sm dark:prose-invert prose-neutral max-w-none overflow-hidden transition-all duration-300 ${
+                        className={`prose prose-sm dark:prose-invert prose-neutral  max-w-none overflow-hidden transition-all duration-300 ${
                           showFullReadme ? "max-h-[1000px]" : "max-h-56"
                         }`}
                       >
-                        <div className="text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                        <div className="text-neutral-00 dark:text-neutral-300 leading-relaxed ">
                           <ReactMarkdown
                             components={{
                               a: ({ children, href }) => (
@@ -112,17 +111,17 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
                         </div>
                       </div>
                       {!showFullReadme && (
-                        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white dark:from-neutral-900 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t  from-white dark:from-neutral-900 to-transparent" />
                       )}
                       <button
                         onClick={() => setShowFullReadme(!showFullReadme)}
-                        className="mt-4 text-sm text-green-600 dark:text-green-400 hover:underline w-full text-center"
+                        className="mt-4 text-sm text-emerald-600 dark:text-emerald-400 hover:underline w-full text-center"
                       >
                         {showFullReadme ? "Show less ▲" : "Read more ▼"}
                       </button>
                     </div>
                   ) : (
-                    <p className="text-neutral-700 dark:text-neutral-300 text-sm">
+                    <p className="text-neutral-950 dark:text-neutral-300 text-sm">
                       {repoDetails[active.id]?.fullDescription || "No Description available."}
                     </p>
                   )}
@@ -146,9 +145,9 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
                           <img
                             src={contributor.avatar_url || "/placeholder.svg"}
                             alt={contributor.login}
-                            className="w-10 h-10 rounded-full border-2 border-green-400/50 group-hover:border-green-400 shadow-md transition"
+                            className="w-10 h-10 rounded-full border-2 border-emerald-400/50 group-hover:border-emerald-500 shadow-md transition"
                           />
-                          <span className="text-xs text-neutral-600 dark:text-neutral-400 group-hover:text-green-600 dark:group-hover:text-green-400">
+                          <span className="text-xs text-neutral-600 dark:text-neutral-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
                             {contributor.login}
                           </span>
                         </a>
@@ -246,7 +245,7 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
                   <Button
                     asChild
                     variant="outline"
-                    className="rounded-full hover:bg-violet-50 dark:hover:bg-violet-900/30 bg-transparent"
+                    className="rounded-full hover:bg-violet-100 dark:hover:border-violet-500 dark:hover:bg-violet-900/30 border-violet-300 text-violet-600 dark:text-white dark:border-white"
                   >
                     <a
                       href={active.html_url}

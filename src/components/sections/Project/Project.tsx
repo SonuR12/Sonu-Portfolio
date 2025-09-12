@@ -92,9 +92,10 @@ export default function Project() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-3xl text-center md:text-4xl font-bold text-primary pb-14"
+        className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text pb-14"
       >
         My Projects
+      
       </motion.h1>
 
       {/* Modal */}

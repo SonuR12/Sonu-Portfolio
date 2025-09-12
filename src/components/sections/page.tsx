@@ -8,13 +8,13 @@ export default function Section() {
   return (
     <TracingBeam>
       <section className="max-w-full">
-        <div id="home" className="">
+        <div id="home" className="mt-11">
           <HeroSection />
         </div>
-        <div className="px-4 md:px-16">
           <div id="skills" className="">
             <Skills />
           </div>
+        <div className="px-4 md:px-16">
           <div id="project" className="">
             <Project />
           </div>

@@ -10,7 +10,11 @@ import { useEffect, useState } from "react";
 import { MovingBorderButton } from "@/components/ui/moving-border";
 
 export default function HeroSection() {
-  const roles = ["🌐 Web Developer", "📱 App Developer", "⚡ Full Stack Developer"];
+  const roles = [
+    "🌐 Web Developer",
+    "📱 App Developer",
+    "⚡ Full Stack Developer",
+  ];
   const [currentRole, setCurrentRole] = useState(0);
 
   useEffect(() => {
@@ -23,17 +27,98 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative h-screen flex items-center justify-center overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-white via-violet-50/50 to-neutral-50/80 dark:from-neutral-950 dark:via-violet-950/30 dark:to-neutral-900/50" />
 
-      <div className="relative z-10 container mx-auto px-6">
-        <div className="flex justify-between items-center gap-10 flex-col-reverse md:flex-row">
+      {/* Animated background grid */}
+      <div className="absolute inset-0 opacity-30 dark:opacity-20">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8b5cf6_1px,transparent_1px),linear-gradient(to_bottom,#8b5cf6_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
+      </div>
+
+      {/* Floating geometric shapes */}
+      <motion.div
+        animate={{
+          y: [0, -20, 0],
+          rotate: [0, 180, 360],
+        }}
+        transition={{
+          duration: 20,
+          repeat: Number.POSITIVE_INFINITY,
+          ease: "linear",
+        }}
+        className="absolute top-20 left-10 w-32 h-32 border-2 border-violet-300/30 dark:border-violet-600/30 rounded-full"
+      />
+      <motion.div
+        animate={{
+          y: [0, 30, 0],
+          rotate: [0, -180, -360],
+        }}
+        transition={{
+          duration: 25,
+          repeat: Number.POSITIVE_INFINITY,
+          ease: "linear",
+        }}
+        className="absolute bottom-32 left-1/2 top-1/2 w-0 h-0"
+        style={{
+          borderLeft: "40px solid transparent",
+          borderRight: "40px solid transparent",
+          borderBottom: "70px solid rgba(168, 85, 247, 0.3)", // violet-500/30
+        }}
+      />
+      <motion.div
+        animate={{
+          y: [0, -15, 0],
+          x: [0, 10, 0],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Number.POSITIVE_INFINITY,
+          ease: "easeInOut",
+        }}
+        className="absolute bottom-1/8 left-1/3 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 blur-sm"
+        style={{
+          transform: "rotate(45deg)",
+          borderRadius: "0.25rem",
+        }}
+      />
+
+      <motion.div
+        animate={{
+          y: [0, 30, 0],
+          rotate: [0, -180, -360],
+        }}
+        transition={{
+          duration: 25,
+          repeat: Number.POSITIVE_INFINITY,
+          ease: "linear",
+        }}
+        className="absolute bottom-32 right-16 w-24 h-24 border-2 border-purple-300/30 dark:border-purple-600/30 rounded-lg rotate-45"
+      />
+
+      <motion.div
+        animate={{
+          y: [0, -15, 0],
+          x: [0, 10, 0],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Number.POSITIVE_INFINITY,
+          ease: "easeInOut",
+        }}
+        className="absolute top-1/3 right-1/4 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 rounded-full blur-sm"
+      />
+
+      {/* Radial gradient overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.15),transparent)] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.3),transparent)]" />
+
+      <div className="relative z-10 container mx-auto px-6 mt-10 h-full flex items-center">
+        <div className="flex justify-between items-center gap-10 flex-col-reverse md:flex-row w-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-8 flex-1"
+            className="space-y-8 flex-1 sm:-mt-10"
           >
             {/* Badge */}
             <motion.div
@@ -120,31 +205,101 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative flex-1 max-w-md"
+            className="relative flex-1 max-w-lg"
           >
             <div className="relative w-full h-full mx-auto">
-              {/* Decorative Elements */}
-              <div className="absolute inset-0 rounded-full blur-3xl bg-gradient-to-tr from-violet-400/20 via-purple-400/20 to-fuchsia-400/20 scale-110" />
-              <motion.div
-                animate={{
-                  y: [-8, 8, -8],
-                  rotate: [0, 1, 0],
-                }}
-                transition={{
-                  repeat: Number.POSITIVE_INFINITY,
-                  duration: 5,
-                  ease: "easeInOut",
-                }}
-                className="relative w-80 h-80 rounded-3xl overflow-hidden border-2 border-violet-200/50 dark:border-violet-800/50 shadow-2xl"
-              >
-                <Image
-                  src="/Images/profile_picture.png"
-                  alt="Sonu Rai"
-                  fill
-                  className="object-cover"
-                  priority
+              {/* Enhanced Decorative Background */}
+              <div className="absolute inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 animate-pulse" />
+
+              <div className="relative w-[500px] h-[500px] mx-auto">
+                {/* Main Center Image - Increased from w-72 h-72 to w-80 h-80 */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.4, duration: 0.6 }}
+                  className="absolute w-80 h-80 top-16 left-16 z-30 rounded-3xl overflow-hidden shadow-2xl border-4 border-violet-200 dark:border-violet-700 bg-white dark:bg-neutral-800"
+                >
+                  <Image
+                    src="/Images/profile_picture1.png"
+                    alt="Main Portfolio"
+                    fill
+                    className="object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-violet-600/20 to-transparent" />
+                </motion.div>
+
+                {/* Left Side Image - Increased from w-32 h-40 to w-40 h-48 */}
+                <motion.div
+                  initial={{ opacity: 0, x: -50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.6, duration: 0.6 }}
+                  className="absolute w-40 h-48 top-8 -left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[-8deg] hover:rotate-[-4deg] transition-transform duration-300"
+                >
+                  <Image
+                    src="/Images/profile_picture2.png"
+                    alt="Portfolio Side 1"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/30 to-transparent" />
+                </motion.div>
+
+                {/* Right Side Image - Increased from w-32 h-40 to w-40 h-48 */}
+                <motion.div
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.8, duration: 0.6 }}
+                  className="absolute w-40 h-48 top-12 right-0 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[8deg] hover:rotate-[4deg] transition-transform duration-300"
+                >
+                  <Image
+                    src="/Images/profile_picture3.png"
+                    alt="Portfolio Side 2"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-bl from-fuchsia-500/30 to-transparent" />
+                </motion.div>
+
+                {/* Floating Elements for Visual Interest */}
+                <motion.div
+                  animate={{
+                    y: [0, -10, 0],
+                    rotate: [0, 5, 0],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Number.POSITIVE_INFINITY,
+                    ease: "easeInOut",
+                  }}
+                  className="absolute w-6 h-6 bg-violet-400 rounded-full top-0 right-20 opacity-60"
                 />
-              </motion.div>
+                <motion.div
+                  animate={{
+                    y: [0, 15, 0],
+                    rotate: [0, -5, 0],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Number.POSITIVE_INFINITY,
+                    ease: "easeInOut",
+                    delay: 1,
+                  }}
+                  className="absolute w-4 h-4 bg-purple-400 rounded-full bottom-4 left-8 opacity-60"
+                />
+                <motion.div
+                  animate={{
+                    y: [0, -8, 0],
+                    x: [0, 5, 0],
+                  }}
+                  transition={{
+                    duration: 5,
+                    repeat: Number.POSITIVE_INFINITY,
+                    ease: "easeInOut",
+                    delay: 2,
+                  }}
+                  className="absolute w-3 h-3 bg-fuchsia-400 rounded-full top-16 left-4 opacity-60"
+                />
+              </div>
             </div>
           </motion.div>
         </div>
