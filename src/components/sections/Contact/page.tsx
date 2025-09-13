@@ -87,31 +87,39 @@ export default function Contact() {
                     color: "#333333", // GitHub Gray
                   },
                 ].map((item, index) => (
-                  <motion.a
-                    key={index}
-                    href={item.href}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900 border transition-all group hover:shadow-lg"
-                    style={{ borderColor: "#e5e7eb" }} // default gray border
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.borderColor = item.color)
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.borderColor = "#e5e7eb")
-                    }
-                  >
-                    <span
-                      className="p-2 rounded-lg transition-colors"
-                      style={{ backgroundColor: "rgba(0,0,0,0.05)", color: item.color }}
-                    >
-                      <item.icon className="w-5 h-5" />
-                    </span>
-                    <span className="text-neutral-700 dark:text-neutral-300 font-medium">
-                      {item.text}
-                    </span>
-                  </motion.a>
+                 <motion.a
+  key={index}
+  href={item.href}
+  initial={{ opacity: 0, y: 10 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+  className="
+    flex items-center gap-3 p-4 rounded-xl
+    bg-white dark:bg-neutral-900/40
+    border border-gray-200 dark:border-neutral-700
+    transition-all group hover:shadow-lg
+  "
+  onMouseEnter={(e) =>
+    (e.currentTarget.style.borderColor = item.color)
+  }
+  onMouseLeave={(e) =>
+    (e.currentTarget.style.borderColor =
+      document.documentElement.classList.contains("dark")
+        ? "#374151" // dark:border-neutral-700
+        : "#e5e7eb") // border-gray-200
+  }
+>
+  <span
+    className="p-2 rounded-lg transition-colors !bg-neutral-100 dark:!bg-violet-100"
+    style={{ backgroundColor: "rgba(0,0,0,0.05)", color: item.color }}
+  >
+    <item.icon className="w-5 h-5" />
+  </span>
+  <span className="text-neutral-700 dark:text-neutral-300 font-medium">
+    {item.text}
+  </span>
+</motion.a>
+
                 ))}
               </div>
             </motion.div>
