@@ -4,7 +4,8 @@ import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { FiMail, FiPhone, FiLinkedin, FiGithub } from "react-icons/fi"
+import { FiMail, FiLinkedin, FiGithub } from "react-icons/fi"
+import { FaWhatsapp } from "react-icons/fa"
 
 export default function Contact() {
   return (
@@ -22,6 +23,7 @@ export default function Contact() {
           viewport={{ once: true }}
           className="max-w-4xl mx-auto space-y-12"
         >
+          {/* Heading */}
           <div className="text-center space-y-4">
             <motion.span
               initial={{ opacity: 0, y: 10 }}
@@ -32,15 +34,16 @@ export default function Contact() {
               Say Hello 👋
             </motion.span>
             <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text">
-  Let's Work Together
-</h2>
+              Let&apos;s Work Together
+            </h2>
 
             <p className="text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto text-lg">
-              Have a project in mind? I'm always open to discussing new opportunities and ideas.
+              Have a project in mind? I&apos;m always open to discussing new opportunities and ideas.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Contact Info */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -59,10 +62,30 @@ export default function Contact() {
 
               <div className="space-y-4">
                 {[
-                  { icon: FiMail, text: "sonu.rai@example.com", href: "mailto:sonu.rai@example.com" },
-                  { icon: FiPhone, text: "+1 (555) 123-4567", href: "tel:+15551234567" },
-                  { icon: FiLinkedin, text: "LinkedIn Profile", href: "#" },
-                  { icon: FiGithub, text: "GitHub Profile", href: "#" },
+                  {
+                    icon: FiMail,
+                    text: "sonurai7011@gmail.com",
+                    href: "mailto:sonurai7011@gmail.com",
+                    color: "#EA4335", // Gmail Red
+                  },
+                  {
+                    icon: FaWhatsapp,
+                    text: "+91 9905757864",
+                    href: "tel:+91 9905757864",
+                    color: "#25D366", // WhatsApp Green
+                  },
+                  {
+                    icon: FiLinkedin,
+                    text: "Sonu Rai",
+                    href: "https://www.linkedin.com/in/sonu-rai-r12/",
+                    color: "#0A66C2", // LinkedIn Blue
+                  },
+                  {
+                    icon: FiGithub,
+                    text: "SonuR12",
+                    href: "https://github.com/SonuR12",
+                    color: "#333333", // GitHub Gray
+                  },
                 ].map((item, index) => (
                   <motion.a
                     key={index}
@@ -70,17 +93,30 @@ export default function Contact() {
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900 border border-violet-200 dark:border-violet-800/50 hover:border-violet-400 dark:hover:border-violet-600 transition-all hover:shadow-lg hover:shadow-violet-500/10 group"
+                    className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900 border transition-all group hover:shadow-lg"
+                    style={{ borderColor: "#e5e7eb" }} // default gray border
+                    onMouseEnter={(e) =>
+                      (e.currentTarget.style.borderColor = item.color)
+                    }
+                    onMouseLeave={(e) =>
+                      (e.currentTarget.style.borderColor = "#e5e7eb")
+                    }
                   >
-                    <span className="p-2 rounded-lg bg-violet-50 dark:bg-violet-900/50 text-violet-600 dark:text-violet-400 group-hover:bg-violet-100 dark:group-hover:bg-violet-900 transition-colors">
+                    <span
+                      className="p-2 rounded-lg transition-colors"
+                      style={{ backgroundColor: "rgba(0,0,0,0.05)", color: item.color }}
+                    >
                       <item.icon className="w-5 h-5" />
                     </span>
-                    <span className="text-neutral-700 dark:text-neutral-300 font-medium">{item.text}</span>
+                    <span className="text-neutral-700 dark:text-neutral-300 font-medium">
+                      {item.text}
+                    </span>
                   </motion.a>
                 ))}
               </div>
             </motion.div>
 
+            {/* Contact Form */}
             <motion.form
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -92,29 +128,35 @@ export default function Contact() {
                 Send a Message
               </h3>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">Name</label>
-                <Input 
-                  className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50" 
+                <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                  Name
+                </label>
+                <Input
+                  className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50"
                   placeholder="Your name"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">Email</label>
-                <Input 
-                  type="email" 
-                  className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50" 
+                <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                  Email
+                </label>
+                <Input
+                  type="email"
+                  className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50"
                   placeholder="your.email@example.com"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">Message</label>
-                <Textarea 
-                  className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50 min-h-[120px]" 
+                <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                  Message
+                </label>
+                <Textarea
+                  className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50 min-h-[120px]"
                   placeholder="Your message..."
                 />
               </div>
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 className="w-full rounded-xl bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-white shadow-lg shadow-violet-600/20 hover:shadow-violet-600/40 transition-all"
               >
                 Send Message

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { HiArrowRight } from "react-icons/hi2";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaTwitter, FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MovingBorderButton } from "@/components/ui/moving-border";
@@ -136,7 +136,7 @@ export default function HeroSection() {
             <div className="space-y-6">
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
                 <span className="text-neutral-800 dark:text-neutral-200">
-                  Hello, I'm{" "}
+                  Hello, I&apos;m{" "}
                 </span>
                 <span className="bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text">
                   Sonu Rai
@@ -156,8 +156,12 @@ export default function HeroSection() {
               </motion.p>
 
               <p className="text-lg md:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl">
-                A passionate Full Stack Developer crafting exceptional digital
-                experiences with modern technologies and clean design.
+                A passionate{" "}
+                <span className="text-primary font-semibold">
+                  Software Engineer
+                </span>{" "}
+                crafting exceptional digital experiences with modern
+                technologies and clean design.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -187,21 +191,35 @@ export default function HeroSection() {
 
               {/* Social Links */}
               <div className="flex items-center gap-4 pt-4">
-                {[
-                  { icon: FaGithub, href: "#" },
-                  { icon: FaLinkedin, href: "#" },
-                  { icon: FaTwitter, href: "#" },
-                ].map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    className="p-2 text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 transition"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <social.icon className="w-6 h-6" />
-                  </a>
-                ))}
+                {/* GitHub */}
+                <a
+                  href="https://github.com/SonuR12"
+                  className="p-2 text-gray-800 hover:text-black dark:text-gray-300 dark:hover:text-white transition"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaGithub className="w-6 h-6" />
+                </a>
+
+                {/* LinkedIn */}
+                <a
+                  href="https://www.linkedin.com/in/sonu-rai-r12/"
+                  className="p-2 text-[#0A66C2] hover:text-[#004182] transition"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaLinkedin className="w-6 h-6" />
+                </a>
+
+                {/* WhatsApp */}
+                <a
+                  href="tel:+91 9905757864"
+                  className="p-2 text-[#25D366] hover:text-[#128C7E] transition"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaWhatsapp className="w-6 h-6" />
+                </a>
               </div>
             </div>
           </motion.div>
