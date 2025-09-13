@@ -15,6 +15,61 @@ import {
 import ProjectModal from "./ProjectModal"
 import ProjectSkeleton from "./SkeletonGrid"
 
+// Floating geometric objects
+const floatingObjects = [
+  // Top objects
+  { type: "circle", size: 40, top: "5%", left: "10%", color: "bg-purple-500/30", duration: 6, delay: 0 },
+  { type: "hexagon", size: 60, top: "10%", left: "80%", color: "bg-violet-400/30", duration: 8, delay: 1 },
+  { type: "triangle", size: 50, top: "15%", left: "30%", color: "bg-pink-400/30", duration: 5, delay: 0.5 },
+  { type: "square", size: 30, top: "20%", left: "60%", color: "bg-indigo-400/40", duration: 7, delay: 0.8 },
+
+  // Bottom objects
+  { type: "hexagon", size: 70, top: "75%", left: "15%", color: "bg-teal-400/20", duration: 9, delay: 1.2 },
+  { type: "triangle", size: 45, top: "80%", left: "70%", color: "bg-yellow-400/20", duration: 10, delay: 0.6 },
+  { type: "circle", size: 35, top: "85%", left: "40%", color: "bg-red-400/30", duration: 7, delay: 1.5 },
+  { type: "square", size: 80, top: "90%", left: "55%", color: "bg-violet-300/20", duration: 12, delay: 0 },
+]
+
+// Function to render shapes
+const Shape = ({ type, size, color }: { type: string; size: number; color: string }) => {
+  switch (type) {
+    case "circle":
+      return <div className={`${color} rounded-full`} style={{ width: size, height: size }} />
+    case "square":
+      return <div className={`${color}`} style={{ width: size, height: size }} />
+    case "triangle":
+      return (
+        <div
+          style={{
+            width: 0,
+            height: 0,
+            borderLeft: size / 2,
+            borderRight: size / 2,
+            borderBottom: size,
+            borderLeftColor: "transparent",
+            borderRightColor: "transparent",
+            borderBottomColor: color.split("/")[0] || "currentColor",
+            position: "absolute",
+          }}
+        />
+      )
+    case "hexagon":
+      return (
+        <div
+          style={{
+            width: size,
+            height: size * (Math.sqrt(3) / 2),
+            backgroundColor: color.split("/")[0] || "currentColor",
+            clipPath: "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
+            position: "absolute",
+          }}
+        />
+      )
+    default:
+      return null
+  }
+}
+
 export default function Project() {
   const [repos, setRepos] = useState<Repository[]>([])
   const [loading, setLoading] = useState(true)
@@ -26,7 +81,6 @@ export default function Project() {
   const [contributors, setContributors] = useState<Contributor[]>([])
   const [repoDetails, setRepoDetails] = useState<{ [key: string]: RepoDetails }>({})
   const id = useId()
-
   const itemsPerPage = 6
 
   useEffect(() => {
@@ -51,25 +105,18 @@ export default function Project() {
   useEffect(() => {
     async function loadRepoDetails() {
       const details: { [key: string]: RepoDetails } = {}
-
       await Promise.all(
         repos.map(async (repo) => {
           const repoDetail = await fetchRepoDetails(repo)
           details[repo.id] = repoDetail
         })
       )
-
       setRepoDetails(details)
     }
-
-    if (repos.length > 0) {
-      loadRepoDetails()
-    }
+    if (repos.length > 0) loadRepoDetails()
   }, [repos])
 
-  if (loading) {
-    return <ProjectSkeleton />
-  }
+  if (loading) return <ProjectSkeleton />
 
   const totalPages = Math.ceil(repos.length / itemsPerPage)
   const startIndex = page * itemsPerPage
@@ -86,16 +133,34 @@ export default function Project() {
   }
 
   return (
-    <section id="project" className="py-0 px-4 md:px-20 pt-10">
+    <section className="relative px-5 pt-10 overflow-hidden">
+      {/* Floating Shapes */}
+      {floatingObjects.map((obj, i) => (
+        <motion.div
+          key={i}
+          className="absolute"
+          style={{ top: obj.top, left: obj.left }}
+          animate={{ y: [0, -30, 0], rotate: [0, 180, 0] }}
+          transition={{
+            duration: obj.duration,
+            repeat: Infinity,
+            repeatType: "mirror",
+            ease: "easeInOut",
+            delay: obj.delay,
+          }}
+        >
+          <Shape type={obj.type} size={obj.size} color={obj.color} />
+        </motion.div>
+      ))}
+
       {/* Title */}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text pb-14"
+        className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text pb-14 relative z-10"
       >
         My Projects
-      
       </motion.h1>
 
       {/* Modal */}
@@ -108,8 +173,8 @@ export default function Project() {
         id={id}
       />
 
-      {/* Grid of repos with pagination */}
-      <div className="relative w-full ">
+      {/* Projects Grid */}
+      <div className="relative w-full z-10">
         <AnimatePresence mode="wait">
           <motion.div
             key={page}
@@ -134,15 +199,7 @@ export default function Project() {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <Card
-                  className="group relative h-78 pt-0 gap-2 overflow-hidden 
-                  shadow-none transition-all rounded-xl border border-neutral-200 
-                  dark:border-neutral-800/50 
-                  bg-gradient-to-br from-white via-neutral-100 to-violet-50 
-                  dark:from-violet-950 dark:via-neutral-900 dark:to-violet-900/50 
-                  hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/30"
-                >
-                  {/* Project Image */}
+                <Card className="group relative h-78 pt-0 gap-2 overflow-hidden shadow-none rounded-xl border border-neutral-200 dark:border-neutral-800/50 bg-gradient-to-br from-white via-neutral-100 to-violet-50 dark:from-violet-950 dark:via-neutral-900 dark:to-violet-900/50 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/30">
                   {repoDetails[repo.id]?.image ? (
                     <div className="relative w-full h-60 overflow-hidden">
                       <motion.img
@@ -190,7 +247,6 @@ export default function Project() {
                       </div>
                     </div>
                   )}
-
                   <CardHeader>
                     <CardTitle className="text-base flex items-center justify-between font-bold group-hover:text-violet-600 dark:text-neutral-200 dark:group-hover:text-violet-400 transition">
                       {repo.name}
@@ -203,12 +259,10 @@ export default function Project() {
                       </div>
                     </CardTitle>
                   </CardHeader>
-
                   <CardContent>
                     <p className="text-sm text-neutral-700 dark:text-neutral-300 line-clamp-3 mb-3">
                       {repo.description || "No About available."}
                     </p>
-
                     <div className="flex items-center gap-3 text-xs">
                       {repo.language && (
                         <span className="inline-flex items-center gap-1">
@@ -234,13 +288,11 @@ export default function Project() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Pagination Controls */}
-        <div className="flex items-center justify-between mt-6">
+        {/* Pagination */}
+        <div className="flex items-center justify-between mt-6 z-10 relative">
           <div className="text-center text-sm text-neutral-600 dark:text-neutral-400">
             Total GitHub Repositories:{" "}
-            <span className="font-semibold text-black dark:text-white">
-              {totalRepoCount}
-            </span>
+            <span className="font-semibold text-black dark:text-white">{totalRepoCount}</span>
           </div>
           {totalPages > 1 && (
             <div className="flex gap-2 items-center">

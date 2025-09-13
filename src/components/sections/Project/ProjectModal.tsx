@@ -46,7 +46,7 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
               layoutId={`card-${active.id}-${id}`}
               role="dialog"
               aria-modal="true"
-              className="w-full max-w-2xl bg-white/60 dark:bg-primary/20 rounded-2xl shadow-xl overflow-hidden border border-neutral-200 dark:border-neutral-800 relative"
+              className="w-full max-w-2xl bg-white/90 bg-blurr dark:bg-primary/20 rounded-2xl shadow-xl overflow-hidden border border-neutral-200 dark:border-neutral-800 relative"
               initial={{ opacity: 0, y: 18, scale: 0.995 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.985 }}

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { HiArrowRight } from "react-icons/hi2";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MovingBorderButton } from "@/components/ui/moving-border";
 
