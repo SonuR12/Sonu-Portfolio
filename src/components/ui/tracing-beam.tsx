@@ -113,7 +113,7 @@ export const TracingBeam = ({
             duration: 0.3,
             ease: "easeOut",
           }}
-          className="border-neutral-200 dark:border-neutral-700 ml-[27px] flex h-4 w-4 items-center justify-center rounded-full border dark:border-0 shadow-sm bg-white dark:bg-primary"
+          className="border-neutral-200 dark:border-neutral-700 ml-[27px] flex h-4 w-4 items-center justify-center rounded-full border dark:border-0 shadow-sm bg-white"
         >
           <motion.div
             transition={{

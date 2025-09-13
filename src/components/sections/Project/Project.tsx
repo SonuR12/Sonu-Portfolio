@@ -86,7 +86,7 @@ export default function Project() {
   }
 
   return (
-    <section id="project" className="py-0 px-4">
+    <section id="project" className="py-0 px-4 md:px-20 pt-10">
       {/* Title */}
       <motion.h1
         initial={{ opacity: 0, y: 20 }}

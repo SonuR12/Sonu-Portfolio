@@ -56,7 +56,7 @@ export function MovingBorderButton({
 
 export const MovingBorder = ({
   children,
-  duration = 3000,
+  duration = 5000,
   rx,
   ry,
   ...otherProps

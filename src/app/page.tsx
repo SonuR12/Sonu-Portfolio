@@ -13,7 +13,7 @@ export default function Home() {
         <Section />
       </main>
 
-      <footer className="w-full border-t border-violet-200 dark:border-violet-800/20 mt-10 py-3 px-6 bg-gradient-to-r from-white to-violet-50 dark:from-neutral-900 dark:to-violet-950/50">
+      <footer className="w-full border-t border-violet-200 dark:border-violet-800/20 py-3 px-6 bg-gradient-to-r from-white to-violet-50 dark:from-neutral-900 dark:to-violet-950/50">
         <div className="max-w-6xl mx-auto sm:ml-4 md:ml-12 flex flex-col sm:flex-row justify-between items-center text-sm text-neutral-600 dark:text-neutral-300">
           <div className="mb-3 sm:mb-0 text-center sm:text-left">
             © {new Date().getFullYear()} Sonu Rai — Full Stack Developer <br className="sm:hidden" />

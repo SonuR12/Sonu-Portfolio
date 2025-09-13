@@ -48,7 +48,8 @@ const skills = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 px-6">
+    <section id="skills" className="pt-20 pb-10 px-6 bg-gradient-to-b from-white/50 to-white/20 dark:from-neutral-900/50 dark:to-neutral-900/20">
+      
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -85,7 +86,7 @@ export default function Skills() {
               >
                 <div className="flex items-center gap-4 mb-4">
                   <skill.icon className={`w-8 h-8 ${skill.color}`} />
-                  <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                  <h3 className="text-lg font-semibold text-neutral-600 dark:text-neutral-100">
                     {skill.name}
                   </h3>
                   <span className="ml-auto text-sm text-neutral-600 dark:text-neutral-400">

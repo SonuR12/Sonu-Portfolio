@@ -8,7 +8,7 @@ export default function SkeletonGrid() {
   const skeletonCards = Array.from({ length: 6 }, (_, i) => i)
 
   return (
-    <section id="project" className="py-0 px-4">
+    <section id="project" className="py-0 px-4 md:px-20">
       {/* Title */}
       <div className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text pb-14">
         <div className="h-10 w-48 mx-auto bg-gradient-to-r from-violet-200 to-violet-300 dark:from-violet-800 dark:to-violet-700 rounded animate-pulse" />

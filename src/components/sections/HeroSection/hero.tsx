@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { HiArrowRight } from "react-icons/hi2";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MovingBorderButton } from "@/components/ui/moving-border";
 
@@ -161,18 +160,23 @@ export default function HeroSection() {
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <Link href="#project" className="flex items-center ">
-                  <Button
-                    size="lg"
-                    className="group rounded-full cursor-pointer bg-primary text-white px-8"
-                  >
-                    View Projects
-                    <HiArrowRight className="ml-2 group-hover:translate-x-1 transition" />
-                  </Button>
-                </Link>
+                <Button
+                  size="lg"
+                  onClick={() => {
+                    const section = document.getElementById("project");
+                    if (section) {
+                      section.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  className="group rounded-full cursor-pointer bg-primary text-white px-8"
+                >
+                  View Projects
+                  <HiArrowRight className="ml-2 group-hover:translate-x-1 transition" />
+                </Button>
+
                 <MovingBorderButton
                   borderRadius="2rem"
-                  className="bg-white dark:bg-slate-900 text-primary dark:text-white border-neutral-200 dark:border-slate-800"
+                  className="bg-white/80 font-semibold dark:bg-slate-900/60 text-primary dark:text-white border-neutral-200 dark:border-slate-800"
                   borderClassName="bg-[radial-gradient(#8b5cf6_40%,transparent_60%)]"
                   containerClassName="h-12 w-40"
                 >
@@ -217,7 +221,7 @@ export default function HeroSection() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
-                  className="absolute w-80 h-80 top-16 left-16 z-30 rounded-3xl overflow-hidden shadow-2xl border-4 border-violet-200 dark:border-violet-700 bg-white dark:bg-neutral-800"
+                  className="absolute w-80 h-80 top-16 left-16 z-30 rounded-3xl overflow-hidden shadow-2xl border-2 border-violet-200 dark:border-violet-700 bg-white dark:bg-neutral-800"
                 >
                   <Image
                     src="/Images/profile_picture1.png"
