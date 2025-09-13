@@ -79,7 +79,7 @@ const Navbar = () => {
         >
           <nav
             ref={navRef}
-            className="w-fit backdrop-blur-lg bg-white/10 dark:bg-black/20 rounded-full py-2 px-2 sm:px-3 shadow-lg border border-white/20 dark:border-white/5"
+            className="w-fit backdrop-blur-lg bg-white/10 dark:bg-black/20 rounded-full py-1 px-1 sm:px-2 shadow-lg border border-white/20 dark:border-white/5"
           >
             {/* Desktop Navigation */}
             <div className="hidden sm:flex justify-center items-center gap-2 bg-transparent">
@@ -101,7 +101,7 @@ const Navbar = () => {
                   </motion.button>
                 );
               })}
-              <div className="ml-2 pl-2 border-l border-violet-200 dark:border-violet-700">
+              <div className="ml-2 mt-1 pl-2 border-l border-violet-200 dark:border-violet-700">
                 <ThemeToggle />
               </div>
             </div>
