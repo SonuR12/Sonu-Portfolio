@@ -193,7 +193,7 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.28 }}
-                        src={repoDetails[active.id].image}
+                        src={repoDetails[active.id].image ?? ""}
                         alt={active.name}
                         className="w-full h-66 object-cover"
                         onError={(e) => {
