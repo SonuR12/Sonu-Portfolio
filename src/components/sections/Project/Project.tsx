@@ -203,7 +203,7 @@ export default function Project() {
                   {repoDetails[repo.id]?.image ? (
                     <div className="relative w-full h-60 overflow-hidden">
                       <motion.img
-                        src={repoDetails[repo.id].image}
+                        src={repoDetails[repo.id]?.image ?? ""}
                         alt={repo.name}
                         className="w-full h-full object-cover"
                         initial={{ opacity: 0, scale: 1.1 }}
