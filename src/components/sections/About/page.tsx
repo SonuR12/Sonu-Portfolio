@@ -201,7 +201,7 @@ export default function About() {
 }
 
 // ✅ New component for education item (safe hooks)
-function EducationItem({ edu, idx }: { edu: any; idx: number }) {
+function EducationItem({ edu, idx }: { edu , idx: number }) {
   const progressRef = useRef(null);
   const inViewItem = useInView(progressRef, { once: true, margin: "-100px" });
   const controlsItem = useAnimation();
