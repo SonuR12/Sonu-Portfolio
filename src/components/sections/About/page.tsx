@@ -151,8 +151,8 @@ export default function About() {
             </h2>
 
             <p className="text-lg text-neutral-700 dark:text-neutral-100 leading-relaxed max-w-2xl">
-              Hi, I&apos;m <span className="font-semibold text-primary">Sonu Rai</span>, a passionate{" "}
-              <span className="font-semibold text-primary">Full-Stack Developer</span> who loves blending functionality
+              Hi, I&apos;m <span className="font-semibold dark:text-purple-400 text-primary">Sonu Rai</span>, a passionate{" "}
+              <span className="font-semibold dark:text-purple-400 text-primary">Full-Stack Developer</span> who loves blending functionality
               with beautiful UI. With experience in <span className="font-semibold">web & mobile app development</span>,
               I aim to craft seamless and modern digital experiences that engage users and deliver results.
             </p>

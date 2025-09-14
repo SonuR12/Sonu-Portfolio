@@ -157,7 +157,7 @@ export default function HeroSection() {
 
               <p className="text-lg md:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl">
                 A passionate{" "}
-                <span className="text-primary font-semibold">
+                <span className="text-primary dark:text-purple-500/90 font-semibold">
                   Software Engineer
                 </span>{" "}
                 crafting exceptional digital experiences with modern
