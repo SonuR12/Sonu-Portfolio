@@ -23,7 +23,7 @@ export default function About() {
       degree: "B.TECH CSE",
       period: "2023 - Present",
       details: "GPA: 8.8/10",
-      skills: ["Computer science fundamentals", "MERN stack", "Flutter", "Java", "Node.js"]
+      skills: ["Computer science fundamentals", "MERN stack", "Flutter", "Java", "Node.js"],
     },
   ];
 
@@ -33,22 +33,22 @@ export default function About() {
       issuer: "Google",
       date: "Apr 2025",
       id: "14653895",
-      type: "Certificate"
+      type: "Certificate",
     },
     {
       name: "Artificial Intelligence & Machine Learning",
       issuer: "IBM",
       date: "Aug 2025",
-      id:"STU66a63841087df1722169409",
+      id: "STU66a63841087df1722169409",
       type: "Certificate",
     },
     {
       name: "Skill Boost Arcade Base Camp",
-      issuer: "Google", 
+      issuer: "Google",
       date: "Apr 2025",
       id: "14547654",
-      type: "Certificate"
-    }
+      type: "Certificate",
+    },
   ];
 
   // Scroll-triggered underline for About Me
@@ -126,11 +126,16 @@ export default function About() {
             </h2>
 
             <p className="text-lg text-neutral-700 dark:text-neutral-100 leading-relaxed max-w-2xl">
-              Hi, I&apos;m <span className="font-semibold text-primary">Sonu Rai</span>, a passionate <span className="font-semibold text-primary">Full-Stack Developer</span> who loves blending functionality with beautiful UI. With experience in <span className="font-semibold">web & mobile app development</span>, I aim to craft seamless and modern digital experiences that engage users and deliver results.
+              Hi, I&apos;m <span className="font-semibold text-primary">Sonu Rai</span>, a passionate{" "}
+              <span className="font-semibold text-primary">Full-Stack Developer</span> who loves blending functionality
+              with beautiful UI. With experience in <span className="font-semibold">web & mobile app development</span>,
+              I aim to craft seamless and modern digital experiences that engage users and deliver results.
             </p>
 
             <p className="text-lg text-neutral-700 dark:text-neutral-100 leading-relaxed max-w-2xl">
-              When I&apos;m not coding, I explore the latest in design trends, optimize performance, and build side projects to sharpen my skills. I believe in clean design, efficient code, and creating products that make a difference.
+              When I&apos;m not coding, I explore the latest in design trends, optimize performance, and build side
+              projects to sharpen my skills. I believe in clean design, efficient code, and creating products that make a
+              difference.
             </p>
 
             {/* Skills */}
@@ -148,58 +153,15 @@ export default function About() {
           </motion.div>
         </div>
 
-        {/* Academic Background with Progress Bar */}
+        {/* Academic Background */}
         <div className="space-y-6">
           <h3 className="text-2xl font-bold flex items-center gap-2">
             <FaGraduationCap /> Academic Background
           </h3>
           <div className="relative ml-4">
-            {/* Vertical timeline line */}
-            {/* <div className="absolute left-0 top-0 w-1 h-full bg-violet-200 dark:bg-violet-700 rounded-full" /> */}
-
-            {education.map((edu, idx) => {
-              const progressRef = useRef(null);
-              const inViewItem = useInView(progressRef, { once: true, margin: "-100px" });
-              const controlsItem = useAnimation();
-
-              useEffect(() => {
-                if (inViewItem) controlsItem.start({ height: "100%" });
-              }, [inViewItem, controlsItem]);
-
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: idx * 0.2 }}
-                  className="mb-8 ml-6 relative"
-                >
-                  {/* Animated progress bar */}
-                  <div className="absolute -left-7 top-0 w-0.5 h-full bg-violet-200 dark:bg-violet-700 rounded-full">
-                    <motion.div
-                      ref={progressRef}
-                      initial={{ height: 0 }}
-                      animate={controlsItem}
-                      transition={{ duration: 1.2, ease: "easeOut" }}
-                      className="w-full bg-violet-500 dark:bg-violet-400 rounded-full left-1"
-                    />
-                  </div>
-
-                  <div className="-ml-1">
-                  <h4 className="text-xl font-bold text-violet-600 dark:text-violet-400">{edu.institution}</h4>
-                     <p className="font-semibold text-neutral-700 dark:text-neutral-300">{edu.degree}</p>
-                  <p className="text-sm text-neutral-500 dark:text-neutral-400">{edu.period}</p>
-                  <p className="mt-1 text-neutral-700 dark:text-neutral-300">{edu.details}</p>
-                  <div className="flex flex-wrap gap-2 mt-2">
-                    {edu.skills.map((skill, i) => (
-                      <span key={i} className="px-2 py-1 bg-violet-100 dark:bg-violet-800 text-violet-700 dark:text-violet-300 rounded-full text-xs">{skill}</span>
-                    ))}
-                  </div>
-                  </div>
-                 
-                </motion.div>
-              );
-            })}
+            {education.map((edu, idx) => (
+              <EducationItem key={idx} edu={edu} idx={idx} />
+            ))}
           </div>
         </div>
 
@@ -219,15 +181,69 @@ export default function About() {
               >
                 <div className="flex items-baseline justify-between mb-2">
                   <h4 className="font-semibold text-violet-600 dark:text-violet-400">{cert.name}</h4>
-                  <span className="text-xs px-2 py-1 bg-violet-200/50 dark:bg-violet-700/30 rounded-full">{cert.type}</span>
+                  <span className="text-xs px-2 py-1 bg-violet-200/50 dark:bg-violet-700/30 rounded-full">
+                    {cert.type}
+                  </span>
                 </div>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400">{cert.issuer} • {cert.date}</p>
-                {cert.id && <p className="text-xs text-neutral-500 dark:text-neutral-500 mt-1">ID: {cert.id}</p>}
+                <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                  {cert.issuer} • {cert.date}
+                </p>
+                {cert.id && (
+                  <p className="text-xs text-neutral-500 dark:text-neutral-500 mt-1">ID: {cert.id}</p>
+                )}
               </motion.div>
             ))}
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+// ✅ New component for education item (safe hooks)
+function EducationItem({ edu, idx }: { edu: any; idx: number }) {
+  const progressRef = useRef(null);
+  const inViewItem = useInView(progressRef, { once: true, margin: "-100px" });
+  const controlsItem = useAnimation();
+
+  useEffect(() => {
+    if (inViewItem) controlsItem.start({ height: "100%" });
+  }, [inViewItem, controlsItem]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.6, delay: idx * 0.2 }}
+      className="mb-8 ml-6 relative"
+    >
+      {/* Animated progress bar */}
+      <div className="absolute -left-7 top-0 w-0.5 h-full bg-violet-200 dark:bg-violet-700 rounded-full">
+        <motion.div
+          ref={progressRef}
+          initial={{ height: 0 }}
+          animate={controlsItem}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="w-full bg-violet-500 dark:bg-violet-400 rounded-full left-1"
+        />
+      </div>
+
+      <div className="-ml-1">
+        <h4 className="text-xl font-bold text-violet-600 dark:text-violet-400">{edu.institution}</h4>
+        <p className="font-semibold text-neutral-700 dark:text-neutral-300">{edu.degree}</p>
+        <p className="text-sm text-neutral-500 dark:text-neutral-400">{edu.period}</p>
+        <p className="mt-1 text-neutral-700 dark:text-neutral-300">{edu.details}</p>
+        <div className="flex flex-wrap gap-2 mt-2">
+          {edu.skills.map((skill: string, i: number) => (
+            <span
+              key={i}
+              className="px-2 py-1 bg-violet-100 dark:bg-violet-800 text-violet-700 dark:text-violet-300 rounded-full text-xs"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      </div>
+    </motion.div>
   );
 }
