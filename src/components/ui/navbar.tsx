@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "./theme-toggler";
@@ -19,19 +18,13 @@ const Navbar = () => {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const navRef = useRef<HTMLDivElement>(null);
 
-  // Add scroll direction detection
+  // Scroll detection + hide on scroll down
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollPos = window.scrollY;
       const isScrollingDown = currentScrollPos > prevScrollPos;
 
-      // Only hide navbar after scrolling down 100px
-      if (currentScrollPos < 100) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(!isScrollingDown);
-      }
-
+      setIsVisible(currentScrollPos < 100 ? true : !isScrollingDown);
       setPrevScrollPos(currentScrollPos);
 
       // Active section detection
@@ -52,6 +45,17 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [prevScrollPos]);
 
+  // Close mobile menu on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   const scrollToSection = useCallback((href: string) => {
     const scroll = () => {
       const section = document.querySelector(href);
@@ -61,11 +65,7 @@ const Navbar = () => {
       }
       setIsOpen(false);
     };
-
-    // For sections like Projects, which load late, wait until next frame
-    requestAnimationFrame(() => {
-      setTimeout(scroll, 100); // Adjust delay if needed
-    });
+    requestAnimationFrame(() => setTimeout(scroll, 100));
   }, []);
 
   return (
@@ -76,11 +76,11 @@ const Navbar = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -100, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-4 left-1/2 -translate-x-1/2 z-50"
+          className="fixed top-4 sm:left-1/2 sm:-translate-x-1/2 -right-2 z-50 w-fit sm:w-full px-4 sm:px-0"
         >
           <nav
             ref={navRef}
-            className="w-fit backdrop-blur-lg bg-white/10 dark:bg-black/20 rounded-full py-1 px-1 sm:px-2 shadow-lg border border-white/20 dark:border-white/5"
+            className="w-fit mx-auto backdrop-blur-lg bg-white/10 dark:bg-black/20 shadow-lg rounded-xl sm:rounded-full border border-white/20 dark:border-white/5 py-1 px-1 sm:px-2 sm:py-2 flex justify-between items-center"
           >
             {/* Desktop Navigation */}
             <div className="hidden sm:flex justify-center items-center gap-2 bg-transparent">
@@ -107,64 +107,67 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* Mobile Navigation */}
-            <div className="sm:hidden">
-              <button
-                onClick={() => setIsOpen(true)}
-                className="flex flex-col justify-end items-end gap-1 bg-transparent p-2 rounded-full"
-                aria-label="Open navigation menu"
-              >
-                <motion.div
-                  className="w-4 h-[2px] bg-primary rounded"
-                  initial={false}
-                  animate={isOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
-                />
-                <motion.div
-                  className="w-2 h-[2px] bg-primary rounded"
-                  initial={false}
-                  animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
-                />
-                <motion.div
-                  className="w-3 h-[2px] bg-primary rounded"
-                  initial={false}
-                  animate={
-                    isOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }
-                  }
-                />
-              </button>
 
-              {/* Mobile Menu */}
-              <AnimatePresence>
-                {isOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full right-0 mt-2 w-36 bg-white dark:bg-black/90 backdrop-blur-xl rounded-lg py-2 shadow-xl border border-neutral-200 dark:border-neutral-800"
-                  >
-                    {navItems.map((item) => {
-                      const isActive = activeSection === item.href;
-                      return (
-                        <motion.button
-                          key={item.name}
-                          onClick={() => scrollToSection(item.href)}
-                          className={`w-full px-4 py-2 text-left text-sm font-medium ${
-                            isActive
-                              ? "bg-primary text-white"
-                              : "text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-white/10"
-                          }`}
-                          whileHover={{ x: 4 }}
-                        >
-                          {item.name}
-                        </motion.button>
-                      );
-                    })}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+          {/* Mobile Navigation (Hamburger Menu) */}
+          <div className="sm:hidden ">
+            <button
+              onClick={() => setIsOpen(true)}
+              className="flex flex-col justify-end items-end gap-1 bg-transparent p-2 rounded-md drop-shadow-xl"
+              aria-label="Open navigation menu"
+            >
+              <div className="w-4 h-[2px] bg-primary rounded" />
+              <div className="w-2 h-[2px] bg-primary rounded" />
+              <div className="w-3 h-[2px] bg-primary rounded" />
+            </button>
+
+            {/* Slide-in Mobile Menu */}
+            <main
+              className={`absolute top-10 right-0 z-100 w-36 shadow-xl backdrop-blur-xl rounded-md py-4 px-3 transition-all duration-300 ease-in-out bg-gradient-to-br from-white via-violet-200/90 to-neutral-200/90 dark:from-neutral-950 dark:via-violet-950/90 dark:to-neutral-900/90
+                transform ${
+                  isOpen
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-full opacity-0 pointer-events-none"
+                }`}
+              aria-hidden={!isOpen}
+            >
+              <div className="flex justify-between items-start">
+                <div className="flex flex-col gap-2">
+                  {navItems.map((item) => {
+                    const isActive = activeSection === item.href;
+                    return (
+                      <button
+                        key={item.name}
+                        onClick={() => scrollToSection(item.href)}
+                        className={`px-2 py-1 w-fit text-left rounded-sm sm:rounded-md text-sm font-medium transition-all duration-200 ${
+                          isActive
+                            ? "bg-gradient-to-br from-[#6748FF] via-[#5a3ee0] to-[#4c32c7] hover:brightness-110 text-white"
+                            : "text-primary hover:text-white hover:bg-black"
+                        }`}
+                      >
+                        {item.name}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Close Button */}
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="relative w-6 h-6 flex items-center justify-center ml-2"
+                  aria-label="Close navigation menu"
+                >
+                  <span className="absolute w-5 h-[2px] bg-violet-500 dark:bg-white transform rotate-45" />
+                  <span className="absolute w-5 h-[2px] bg-violet-500 dark:bg-white transform -rotate-45" />
+                </button>
+              </div>
+            </main>
+          </div>
+                
           </nav>
+
+          <div className="sm:hidden absolute top-1 right-19 z-0">
+            <ThemeToggle />
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

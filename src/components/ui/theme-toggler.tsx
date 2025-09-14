@@ -27,7 +27,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-      className="relative cursor-pointer w-8 h-8 rounded-full bg-white/80 dark:bg-neutral-800/80 backdrop-blur-sm border border-violet-200 dark:border-violet-700 hover:bg-violet-50 dark:hover:bg-violet-900/50 transition-all duration-300"
+      className="relative cursor-pointer w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-white/80 dark:bg-neutral-800/80 backdrop-blur-sm border border-violet-200 dark:border-violet-700 hover:bg-violet-50 dark:hover:bg-violet-900/50 transition-all duration-300"
     >
       <motion.div
         initial={false}
