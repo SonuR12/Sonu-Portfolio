@@ -88,6 +88,7 @@ export const TracingBeam = ({
 
   const sectionNames = {
     home: "Home",
+    about: "About",
     skills: "Skills",
     project: "Projects",
     contact: "Contact",

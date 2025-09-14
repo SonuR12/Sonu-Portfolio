@@ -3,6 +3,7 @@ import HeroSection from "./HeroSection/hero"
 import Skills from "./Skills/page"
 import Contact from "./Contact/page"
 import { TracingBeam } from "../ui/tracing-beam"
+import About from "./About/page"
 
 export default function Section() {
   return (
@@ -11,6 +12,9 @@ export default function Section() {
         <div id="home" className="mt-11">
           <HeroSection />
         </div>
+        <div id="about" className="">
+            <About />
+          </div>
           <div id="skills" className="">
             <Skills />
           </div>
