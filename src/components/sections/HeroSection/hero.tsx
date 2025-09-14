@@ -272,7 +272,7 @@ export default function HeroSection() {
                   initial={{ opacity: 0, x: 50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.8, duration: 0.6 }}
-                  className="absolute w-40 h-48 top-12 right-0 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[8deg] hover:rotate-[4deg] transition-transform duration-300"
+                  className="absolute w-40 h-48 top-8 right-3 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[8deg] hover:rotate-[4deg] transition-transform duration-300"
                 >
                   <Image
                     src="/Images/profile_picture3.png"
