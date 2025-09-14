@@ -81,8 +81,8 @@ export default function Home() {
             <Navbar />
           </header>
 
-          <main className="-mt-11 bg-gradient-to-b from-white via-violet-50/20 to-neutral-50/80 
-                          dark:from-neutral-900 dark:via-violet-800/20 dark:to-neutral-800">
+            <main className="-mt-11 bg-gradient-to-b from-white via-violet-50/20 to-neutral-50/80 dark:from-neutral-950 dark:via-violet-950/20 dark:to-neutral-900/50">
+
             <Section />
           </main>
 
