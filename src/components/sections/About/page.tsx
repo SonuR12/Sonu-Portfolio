@@ -5,8 +5,33 @@ import Image from "next/image";
 import { FaCode, FaGraduationCap, FaCertificate } from "react-icons/fa";
 import { useRef, useEffect } from "react";
 
+interface Education {
+  institution: string;
+  degree: string;
+  period: string;
+  details: string;
+  skills: string[];
+}
+
+interface Certificate {
+  name: string;
+  issuer: string;
+  date: string;
+  id: string;
+  type: string;
+}
+
+interface FloatingObject {
+  size: number;
+  top: string;
+  left: string;
+  color: string;
+  duration: number;
+  delay: number;
+}
+
 export default function About() {
-  const floatingObjects = [
+  const floatingObjects: FloatingObject[] = [
     { size: 24, top: "10%", left: "15%", color: "bg-purple-500/30", duration: 6, delay: 0 },
     { size: 40, top: "70%", left: "80%", color: "bg-violet-400/40", duration: 8, delay: 1 },
     { size: 32, top: "50%", left: "5%", color: "bg-pink-400/30", duration: 5, delay: 0.5 },
@@ -17,7 +42,7 @@ export default function About() {
     { size: 50, top: "15%", left: "50%", color: "bg-violet-300/20", duration: 12, delay: 0 },
   ];
 
-  const education = [
+  const education: Education[] = [
     {
       institution: "ADGIPS (GSSIPU)",
       degree: "B.TECH CSE",
@@ -27,7 +52,7 @@ export default function About() {
     },
   ];
 
-  const certificates = [
+  const certificates: Certificate[] = [
     {
       name: "Generative AI",
       issuer: "Google",
@@ -201,7 +226,7 @@ export default function About() {
 }
 
 // ✅ New component for education item (safe hooks)
-function EducationItem({ edu, idx }: { edu , idx: number }) {
+function EducationItem({ edu, idx }: { edu: Education; idx: number }) {
   const progressRef = useRef(null);
   const inViewItem = useInView(progressRef, { once: true, margin: "-100px" });
   const controlsItem = useAnimation();
