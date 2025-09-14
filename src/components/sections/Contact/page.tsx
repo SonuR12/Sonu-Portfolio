@@ -9,11 +9,13 @@ import { FaWhatsapp } from "react-icons/fa"
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-20 px-6 relative overflow-hidden">
+    <section id="contact" className="py-20 px-6 relative overflow-hidden ">
       {/* Background Elements */}
-      <div className="absolute inset-0 light:bg-gradient-to-b from-white via-violet-50/20 to-neutral-50/80" />
+      {/* <div className="absolute inset-0 bg-gradient-to-tl from-white via-violet-50/50 to-violet-200/80 dark:from-neutral-950 dark:via-violet-950/30 dark:to-neutral-900/50" /> */}
+
+      <div className="absolute inset-0 light:bg-gradient-to-b from-white via-violet-500/90 to-neutral-50/80" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f0a_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f0a_1px,transparent_1px)] bg-[size:14px_24px]" />
-      <div className="absolute right-0 top-0 -z-10 h-[300px] w-[300px] rounded-full bg-violet-400/20 dark:bg-violet-600/10 blur-[100px]" />
+      <div className="absolute right-0 top-40 -z-10 h-[300px] w-[300px] rounded-full bg-violet-500/90 dark:bg-violet-600/90 blur-[100px] " />
 
       <div className="container mx-auto relative">
         <motion.div
