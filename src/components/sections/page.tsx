@@ -25,7 +25,7 @@ export default function Section() {
 
           </div>
           <div>
-          <div id="contact" className="pt-20">
+          <div className="pt-20">
             <Contact />
           </div>
         </div>

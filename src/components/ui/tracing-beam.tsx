@@ -34,7 +34,7 @@ export const TracingBeam = ({
   }, [])
 
   useEffect(() => {
-    const sections = ["home", "skills", "project", "contact"]
+    const sections = ["home",'about', "skills", "project", "contact"]
 
     const handleScroll = () => {
       const scrollTop = window.scrollY
