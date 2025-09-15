@@ -7,6 +7,7 @@ import { HiArrowRight } from "react-icons/hi2";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { MovingBorderButton } from "@/components/ui/moving-border";
+import Link from "next/link";
 
 export default function HeroSection() {
   const roles = [
@@ -169,14 +170,21 @@ export default function HeroSection() {
                   <HiArrowRight className="ml-2 group-hover:translate-x-1 transition" />
                 </Button>
 
-                <MovingBorderButton
-                  borderRadius="2rem"
-                  className="bg-white/80 font-semibold dark:bg-slate-900/60 text-primary dark:text-white border-neutral-200 dark:border-slate-800"
-                  borderClassName="bg-[radial-gradient(#8b5cf6_40%,transparent_60%)]"
-                  containerClassName="h-12 w-40"
+                <Link
+                  href="https://drive.google.com/file/d/1aDdbXHmBXOrwTbJYAORPTzXquQ3MH1sm/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cursor-pointer"
                 >
-                  Download CV
-                </MovingBorderButton>
+                  <MovingBorderButton
+                    borderRadius="2rem"
+                    className="cursor-pointer hover:text-violet-900 bg-white/80 font-semibold dark:bg-slate-900/60 text-primary dark:text-white border-neutral-200 dark:border-slate-800"
+                    borderClassName="bg-[radial-gradient(#8b5cf6_40%,transparent_60%)]"
+                    containerClassName="h-12 w-40"
+                  >
+                    Download CV
+                  </MovingBorderButton>
+                </Link>
               </div>
 
               {/* Social Links */}
