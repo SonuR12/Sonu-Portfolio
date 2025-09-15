@@ -10,12 +10,55 @@ export default function Home() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2200) // loader for ~2.2s
+    const timer = setTimeout(() => setLoading(false), 2200)
     return () => clearTimeout(timer)
   }, [])
 
   return (
     <>
+      {/* Animated Background Objects */}
+      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <motion.div
+          className="absolute w-96 h-96 rounded-full bg-blue-300/20 blur-3xl"
+          animate={{
+            x: [0, 100, -100, 0],
+            y: [0, -100, 100, 0],
+            scale: [1, 1.2, 0.8, 1],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div
+          className="absolute right-0 w-80 h-80 rounded-full bg-purple-400/20 blur-3xl"
+          animate={{
+            x: [0, -80, 80, 0],
+            y: [0, 100, -100, 0],
+            scale: [1, 0.8, 1.2, 1],
+          }}
+          transition={{
+            duration: 18,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div
+          className="absolute bottom-0 left-1/2 w-72 h-72 rounded-full bg-pink-300/20 blur-3xl"
+          animate={{
+            x: [0, 120, -120, 0],
+            y: [0, -80, 80, 0],
+            scale: [1, 1.1, 0.9, 1],
+          }}
+          transition={{
+            duration: 22,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+      </div>
+
       {/* Splash Screen Loader */}
       <AnimatePresence>
         {loading && (
@@ -23,30 +66,43 @@ export default function Home() {
             key="loader"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
             className="fixed inset-0 flex flex-col items-center justify-center 
-                       bg-gradient-to-br from-violet-500 via-purple-500/70 to-fuchsia-500/80
-                       dark:from-neutral-900 dark:via-violet-800/30 dark:to-neutral-800 
                        z-[1000] overflow-hidden"
           >
-            {/* Floating Orbs Background */}
+            {/* Background Gradient Light / Dark */}
+            <div className="absolute inset-0 bg-gradient-to-br from-violet-200 via-fuchsia-100 to-pink-200 dark:from-neutral-900 dark:via-violet-800/30 dark:to-neutral-800" />
+
+            {/* --- Floating Objects for Light Mode --- */}
             <motion.div
-              className="absolute w-40 h-40 rounded-full bg-violet-400/30 blur-3xl"
-              animate={{ x: [0, 80, -80, 0], y: [0, -60, 60, 0] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute w-28 h-28 rounded-full bg-violet-400/40 blur-xl will-change-transform dark:hidden"
+              animate={{ x: [0, 50, -50, 0], y: [0, -30, 30, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.div
-              className="absolute w-32 h-32 rounded-full bg-fuchsia-400/20 blur-2xl"
-              animate={{ x: [0, -70, 70, 0], y: [0, 50, -50, 0] }}
-              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute w-20 h-20 rounded-full bg-pink-400/30 blur-lg will-change-transform dark:hidden"
+              animate={{ x: [0, -40, 40, 0], y: [0, 25, -25, 0] }}
+              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            />
+
+            {/* --- Floating Objects for Dark Mode --- */}
+            <motion.div
+              className="absolute w-28 h-28 rounded-full bg-violet-500/25 blur-xl will-change-transform hidden dark:block"
+              animate={{ x: [0, 50, -50, 0], y: [0, -30, 30, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              className="absolute w-20 h-20 rounded-full bg-fuchsia-500/20 blur-lg will-change-transform hidden dark:block"
+              animate={{ x: [0, -40, 40, 0], y: [0, 25, -25, 0] }}
+              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
             />
 
             {/* Logo / Name */}
             <motion.h1
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="text-5xl sm:text-6xl font-bold text-white drop-shadow-lg relative z-10"
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="text-5xl sm:text-6xl font-bold text-violet-700 dark:text-white drop-shadow-lg relative z-10"
             >
               Sonu Rai ⚡
             </motion.h1>
@@ -55,8 +111,8 @@ export default function Home() {
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="mt-3 text-lg sm:text-xl text-white/80 text-center max-w-md relative z-10"
+              transition={{ duration: 0.9, delay: 0.3 }}
+              className="mt-3 text-lg sm:text-xl text-neutral-700 dark:text-neutral-200 text-center max-w-md relative z-10"
             >
               Full-Stack Developer | Crafting Seamless Digital Experiences 🚀
             </motion.p>
@@ -65,7 +121,7 @@ export default function Home() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.5 }}
               className="mt-8"
             >
               <Loader />
@@ -81,7 +137,34 @@ export default function Home() {
             <Navbar />
           </header>
 
-            <main className="-mt-11 bg-gradient-to-b from-white via-violet-50/20 to-neutral-50/80 dark:from-neutral-950 dark:via-violet-950/20 dark:to-neutral-900/50">
+          {/* --- Main Background with Animated Objects --- */}
+          <main className="relative -mt-11 overflow-hidden bg-gradient-to-b 
+                          from-white via-violet-50/20 to-neutral-50/80 
+                          dark:from-neutral-950 dark:via-violet-950/20 dark:to-neutral-900/50">
+
+            {/* Animated Blurred Orbs for Light Mode */}
+            <motion.div
+              className="absolute top-20 left-10 w-72 h-72 rounded-full bg-pink-300/30 blur-3xl dark:hidden"
+              animate={{ x: [0, 40, -40, 0], y: [0, 30, -30, 0] }}
+              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              className="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-violet-400/20 blur-3xl dark:hidden"
+              animate={{ x: [0, -50, 50, 0], y: [0, -25, 25, 0] }}
+              transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+            />
+
+            {/* Animated Blurred Orbs for Dark Mode */}
+            <motion.div
+              className="absolute top-24 left-16 w-72 h-72 rounded-full bg-violet-700/20 blur-3xl hidden dark:block"
+              animate={{ x: [0, 35, -35, 0], y: [0, -25, 25, 0] }}
+              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              className="absolute bottom-24 right-20 w-80 h-80 rounded-full bg-fuchsia-600/20 blur-3xl hidden dark:block"
+              animate={{ x: [0, -40, 40, 0], y: [0, 20, -20, 0] }}
+              transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+            />
 
             <Section />
           </main>
