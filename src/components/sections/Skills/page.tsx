@@ -18,14 +18,14 @@ import {
 } from "react-icons/si";
 
 const skills = [
-  { name: "HTML5", icon: SiHtml5, color: "text-orange-600", level: 95 },
-  { name: "CSS3", icon: SiCss3, color: "text-blue-500", level: 90 },
-  { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400", level: 92 },
+  { name: "Next JS", icon: SiNextdotjs, color: "text-neutral-900 dark:text-white", level: 88 },
   { name: "React JS", icon: SiReact, color: "text-blue-400", level: 90 },
+  { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400", level: 92 },
   { name: "Node JS", icon: SiNodedotjs, color: "text-green-600", level: 85 },
   { name: "Express JS", icon: SiExpress, color: "text-neutral-800 dark:text-white", level: 82 },
   { name: "Mongo DB", icon: SiMongodb, color: "text-green-700", level: 80 },
-  { name: "Next JS", icon: SiNextdotjs, color: "text-neutral-900 dark:text-white", level: 88 },
+  { name: "HTML5", icon: SiHtml5, color: "text-orange-600", level: 95 },
+  { name: "CSS3", icon: SiCss3, color: "text-blue-500", level: 90 },
   { name: "TypeScript", icon: SiTypescript, color: "text-blue-600", level: 86 },
   { name: "Java", icon: DiJava, color: "text-red-600", level: 75 },
   { name: "Flutter", icon: SiFlutter, color: "text-sky-500", level: 70 },
@@ -159,7 +159,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="p-6 w-1/3 rounded-2xl border border-dashed border-violet-300 dark:border-violet-700 bg-white/40 dark:bg-neutral-800/40 backdrop-blur-sm text-center"
+              className="p-6  rounded-2xl border border-dashed border-violet-300 dark:border-violet-700 bg-white/40 dark:bg-neutral-800/40 backdrop-blur-sm text-center"
             >
               <p className="text-lg font-medium text-neutral-800 dark:text-neutral-200">And many more skills...</p>
               <motion.span

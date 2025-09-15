@@ -4,8 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { HiArrowRight } from "react-icons/hi2";
-import { FaGithub, FaLinkedin, FaTwitter, FaWhatsapp } from "react-icons/fa";
-import Link from "next/link";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { MovingBorderButton } from "@/components/ui/moving-border";
 
@@ -20,14 +19,14 @@ export default function HeroSection() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentRole((prev) => (prev + 1) % roles.length);
-    }, 2500); // change role every 2.5s
+    }, 2500);
     return () => clearInterval(interval);
   }, [roles.length]);
 
   return (
     <section
       id="home"
-      className="relative h-screen flex items-center justify-center overflow-hidden"
+      className="relative h-full md:h-screen flex items-center justify-center overflow-hidden pb-10 xl:pb-0"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-white via-violet-50/50 to-neutral-50/80 dark:from-neutral-950 dark:via-violet-950/30 dark:to-neutral-900/50" />
 
@@ -38,22 +37,17 @@ export default function HeroSection() {
 
       {/* Floating geometric shapes */}
       <motion.div
-        animate={{
-          y: [0, -20, 0],
-          rotate: [0, 180, 360],
-        }}
+        animate={{ y: [0, -20, 0], rotate: [0, 180, 360] }}
         transition={{
           duration: 20,
           repeat: Number.POSITIVE_INFINITY,
           ease: "linear",
         }}
         className="absolute top-20 left-10 w-32 h-32 border-2 border-violet-300/30 dark:border-violet-600/30 rounded-full"
+        style={{ willChange: "transform", transform: "translate3d(0,0,0)" }}
       />
       <motion.div
-        animate={{
-          y: [0, 30, 0],
-          rotate: [0, -180, -360],
-        }}
+        animate={{ y: [0, 30, 0], rotate: [0, -180, -360] }}
         transition={{
           duration: 25,
           repeat: Number.POSITIVE_INFINITY,
@@ -63,14 +57,13 @@ export default function HeroSection() {
         style={{
           borderLeft: "40px solid transparent",
           borderRight: "40px solid transparent",
-          borderBottom: "70px solid rgba(168, 85, 247, 0.3)", // violet-500/30
+          borderBottom: "70px solid rgba(168, 85, 247, 0.3)",
+          willChange: "transform",
+          transform: "translate3d(0,0,0)",
         }}
       />
       <motion.div
-        animate={{
-          y: [0, -15, 0],
-          x: [0, 10, 0],
-        }}
+        animate={{ y: [0, -15, 0], x: [0, 10, 0] }}
         transition={{
           duration: 15,
           repeat: Number.POSITIVE_INFINITY,
@@ -78,35 +71,32 @@ export default function HeroSection() {
         }}
         className="absolute bottom-1/8 left-1/3 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 blur-sm"
         style={{
-          transform: "rotate(45deg)",
+          transform: "rotate(45deg) translate3d(0,0,0)",
           borderRadius: "0.25rem",
+          willChange: "transform",
         }}
       />
 
       <motion.div
-        animate={{
-          y: [0, 30, 0],
-          rotate: [0, -180, -360],
-        }}
+        animate={{ y: [0, 30, 0], rotate: [0, -180, -360] }}
         transition={{
           duration: 25,
           repeat: Number.POSITIVE_INFINITY,
           ease: "linear",
         }}
         className="absolute bottom-32 right-16 w-24 h-24 border-2 border-purple-300/30 dark:border-purple-600/30 rounded-lg rotate-45"
+        style={{ willChange: "transform", transform: "translate3d(0,0,0)" }}
       />
 
       <motion.div
-        animate={{
-          y: [0, -15, 0],
-          x: [0, 10, 0],
-        }}
+        animate={{ y: [0, -15, 0], x: [0, 10, 0] }}
         transition={{
           duration: 15,
           repeat: Number.POSITIVE_INFINITY,
           ease: "easeInOut",
         }}
         className="absolute top-1/3 right-1/4 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 rounded-full blur-sm"
+        style={{ willChange: "transform", transform: "translate3d(0,0,0)" }}
       />
 
       {/* Radial gradient overlay */}
@@ -114,6 +104,7 @@ export default function HeroSection() {
 
       <div className="relative z-10 container mx-auto px-6 mt-10 h-full flex items-center">
         <div className="flex justify-between items-center gap-10 flex-col-reverse md:flex-row w-full">
+          {/* Left text */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -151,6 +142,7 @@ export default function HeroSection() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.6 }}
                 className="text-xl font-medium text-primary dark:text-violet-400 flex items-center gap-2"
+                style={{ willChange: "opacity, transform" }}
               >
                 {roles[currentRole]}
               </motion.p>
@@ -169,9 +161,7 @@ export default function HeroSection() {
                   size="lg"
                   onClick={() => {
                     const section = document.getElementById("project");
-                    if (section) {
-                      section.scrollIntoView({ behavior: "smooth" });
-                    }
+                    if (section) section.scrollIntoView({ behavior: "smooth" });
                   }}
                   className="group rounded-full cursor-pointer bg-primary text-white px-8"
                 >
@@ -191,7 +181,6 @@ export default function HeroSection() {
 
               {/* Social Links */}
               <div className="flex items-center gap-4 pt-4">
-                {/* GitHub */}
                 <a
                   href="https://github.com/SonuR12"
                   className="p-2 text-gray-800 hover:text-black dark:text-gray-300 dark:hover:text-white transition"
@@ -200,8 +189,6 @@ export default function HeroSection() {
                 >
                   <FaGithub className="w-6 h-6" />
                 </a>
-
-                {/* LinkedIn */}
                 <a
                   href="https://www.linkedin.com/in/sonu-rai-r12/"
                   className="p-2 text-[#0A66C2] hover:text-[#004182] transition"
@@ -210,8 +197,6 @@ export default function HeroSection() {
                 >
                   <FaLinkedin className="w-6 h-6" />
                 </a>
-
-                {/* WhatsApp */}
                 <a
                   href="tel:+91 9905757864"
                   className="p-2 text-[#25D366] hover:text-[#128C7E] transition"
@@ -224,6 +209,7 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
+          {/* Right image stack */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -231,16 +217,16 @@ export default function HeroSection() {
             className="relative flex-1 max-w-lg"
           >
             <div className="relative w-full h-full mx-auto">
-              {/* Enhanced Decorative Background */}
+              {/* Decorative Background */}
               <div className="absolute inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 animate-pulse" />
 
-              <div className="relative w-[500px] h-[500px] mx-auto">
-                {/* Main Center Image - Increased from w-72 h-72 to w-80 h-80 */}
+              <div className="relative w-[500px] h-[330px] sm:h-[500px] mx-auto">
+                {/* Main Center Image (picture1) → hidden on small screens */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
-                  className="absolute w-80 h-80 top-16 left-16 z-30 rounded-3xl overflow-hidden shadow-2xl border-2 border-violet-200 dark:border-violet-700 bg-white dark:bg-neutral-800"
+                  className="absolute w-80 h-80 top-16 left-16 z-30 rounded-3xl overflow-hidden shadow-2xl border-2 border-violet-200 dark:border-violet-700 bg-white dark:bg-neutral-800 hidden sm:block"
                 >
                   <Image
                     src="/Images/profile_picture1.png"
@@ -251,12 +237,12 @@ export default function HeroSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-violet-600/20 to-transparent" />
                 </motion.div>
 
-                {/* Left Side Image - Increased from w-32 h-40 to w-40 h-48 */}
+                {/* Left Side Image (picture2) → always visible, centered on mobile */}
                 <motion.div
                   initial={{ opacity: 0, x: -50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.6, duration: 0.6 }}
-                  className="absolute w-40 h-48 top-8 -left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[-8deg] hover:rotate-[-4deg] transition-transform duration-300"
+                  className="absolute w-1/2 sm:w-40 aspect-[4/5] top-8 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:-left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-0 sm:rotate-[-8deg] hover:sm:rotate-[-4deg] transition-transform duration-300"
                 >
                   <Image
                     src="/Images/profile_picture2.png"
@@ -267,12 +253,12 @@ export default function HeroSection() {
                   <div className="absolute inset-0 bg-gradient-to-br from-purple-500/30 to-transparent" />
                 </motion.div>
 
-                {/* Right Side Image - Increased from w-32 h-40 to w-40 h-48 */}
+                {/* Right Side Image (picture3) → hidden on small screens */}
                 <motion.div
                   initial={{ opacity: 0, x: 50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.8, duration: 0.6 }}
-                  className="absolute w-40 h-48 top-8 right-3 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[8deg] hover:rotate-[4deg] transition-transform duration-300"
+                  className="absolute w-40 h-48 top-8 right-3 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[8deg] hover:rotate-[4deg] transition-transform duration-300 hidden sm:block"
                 >
                   <Image
                     src="/Images/profile_picture3.png"
@@ -283,12 +269,9 @@ export default function HeroSection() {
                   <div className="absolute inset-0 bg-gradient-to-bl from-fuchsia-500/30 to-transparent" />
                 </motion.div>
 
-                {/* Floating Elements for Visual Interest */}
+                {/* Floating Elements */}
                 <motion.div
-                  animate={{
-                    y: [0, -10, 0],
-                    rotate: [0, 5, 0],
-                  }}
+                  animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
                   transition={{
                     duration: 4,
                     repeat: Number.POSITIVE_INFINITY,
@@ -297,10 +280,7 @@ export default function HeroSection() {
                   className="absolute w-6 h-6 bg-violet-400 rounded-full top-0 right-20 opacity-60"
                 />
                 <motion.div
-                  animate={{
-                    y: [0, 15, 0],
-                    rotate: [0, -5, 0],
-                  }}
+                  animate={{ y: [0, 15, 0], rotate: [0, -5, 0] }}
                   transition={{
                     duration: 3,
                     repeat: Number.POSITIVE_INFINITY,
@@ -310,10 +290,7 @@ export default function HeroSection() {
                   className="absolute w-4 h-4 bg-purple-400 rounded-full bottom-4 left-8 opacity-60"
                 />
                 <motion.div
-                  animate={{
-                    y: [0, -8, 0],
-                    x: [0, 5, 0],
-                  }}
+                  animate={{ y: [0, -8, 0], x: [0, 5, 0] }}
                   transition={{
                     duration: 5,
                     repeat: Number.POSITIVE_INFINITY,

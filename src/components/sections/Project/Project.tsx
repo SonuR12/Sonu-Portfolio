@@ -81,7 +81,7 @@ export default function Project() {
   const [contributors, setContributors] = useState<Contributor[]>([])
   const [repoDetails, setRepoDetails] = useState<{ [key: string]: RepoDetails }>({})
   const id = useId()
-  const itemsPerPage = 6
+  const itemsPerPage = window?.innerWidth < 640 ? 4 : 6
 
   useEffect(() => {
     async function loadRepos() {
@@ -158,10 +158,15 @@ export default function Project() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text pb-14 relative z-10"
+        className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text pb-4 sm:pb-14 relative z-10"
       >
         My Projects
       </motion.h1>
+
+       <div className="text-center text-sm text-neutral-600 dark:text-neutral-400 pb-5 sm:hidden">
+            Total GitHub Repositories:{" "}
+            <span className="font-semibold text-black dark:text-white">{totalRepoCount}</span>
+          </div>
 
       {/* Modal */}
       <ProjectModal
@@ -170,7 +175,7 @@ export default function Project() {
         readme={readme}
         contributors={contributors}
         repoDetails={repoDetails}
-        id={id}
+        // id={id}
       />
 
       {/* Projects Grid */}
@@ -289,8 +294,8 @@ export default function Project() {
         </AnimatePresence>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between mt-6 z-10 relative">
-          <div className="text-center text-sm text-neutral-600 dark:text-neutral-400">
+        <div className="flex items-center justify-center sm:justify-between mt-6 z-10 relative">
+          <div className="text-center text-sm text-neutral-600 dark:text-neutral-400 hidden sm:inline">
             Total GitHub Repositories:{" "}
             <span className="font-semibold text-black dark:text-white">{totalRepoCount}</span>
           </div>

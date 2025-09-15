@@ -32,14 +32,70 @@ interface FloatingObject {
 
 export default function About() {
   const floatingObjects: FloatingObject[] = [
-    { size: 24, top: "10%", left: "15%", color: "bg-purple-500/30", duration: 6, delay: 0 },
-    { size: 40, top: "70%", left: "80%", color: "bg-violet-400/40", duration: 8, delay: 1 },
-    { size: 32, top: "50%", left: "5%", color: "bg-pink-400/30", duration: 5, delay: 0.5 },
-    { size: 20, top: "30%", left: "60%", color: "bg-indigo-400/40", duration: 7, delay: 0.8 },
-    { size: 28, top: "20%", left: "75%", color: "bg-teal-400/30", duration: 9, delay: 1.2 },
-    { size: 36, top: "60%", left: "25%", color: "bg-yellow-400/20", duration: 10, delay: 0.6 },
-    { size: 22, top: "80%", left: "40%", color: "bg-red-400/30", duration: 7, delay: 1.5 },
-    { size: 50, top: "15%", left: "50%", color: "bg-violet-300/20", duration: 12, delay: 0 },
+    {
+      size: 24,
+      top: "10%",
+      left: "15%",
+      color: "bg-purple-500/30",
+      duration: 6,
+      delay: 0,
+    },
+    {
+      size: 40,
+      top: "70%",
+      left: "80%",
+      color: "bg-violet-400/40",
+      duration: 8,
+      delay: 1,
+    },
+    {
+      size: 32,
+      top: "50%",
+      left: "5%",
+      color: "bg-pink-400/30",
+      duration: 5,
+      delay: 0.5,
+    },
+    {
+      size: 20,
+      top: "30%",
+      left: "60%",
+      color: "bg-indigo-400/40",
+      duration: 7,
+      delay: 0.8,
+    },
+    {
+      size: 28,
+      top: "20%",
+      left: "75%",
+      color: "bg-teal-400/30",
+      duration: 9,
+      delay: 1.2,
+    },
+    {
+      size: 36,
+      top: "60%",
+      left: "25%",
+      color: "bg-yellow-400/20",
+      duration: 10,
+      delay: 0.6,
+    },
+    {
+      size: 22,
+      top: "80%",
+      left: "40%",
+      color: "bg-red-400/30",
+      duration: 7,
+      delay: 1.5,
+    },
+    {
+      size: 50,
+      top: "15%",
+      left: "50%",
+      color: "bg-violet-300/20",
+      duration: 12,
+      delay: 0,
+    },
   ];
 
   const education: Education[] = [
@@ -48,7 +104,13 @@ export default function About() {
       degree: "B.TECH CSE",
       period: "2023 - Present",
       details: "GPA: 8.8/10",
-      skills: ["Computer science fundamentals", "MERN stack", "Flutter", "Java", "Node.js"],
+      skills: [
+        "Computer science fundamentals",
+        "MERN stack",
+        "Flutter",
+        "Java",
+        "Node.js",
+      ],
     },
   ];
 
@@ -86,13 +148,21 @@ export default function About() {
   }, [inView, controls]);
 
   return (
-    <section id="about" className="relative py-20 px-6 overflow-hidden bg-transparent">
+    <section
+      id="about"
+      className="relative py-0 sm:py-20 px-6 overflow-hidden bg-transparent"
+    >
       {/* Floating Objects */}
       {floatingObjects.map((obj, i) => (
         <motion.div
           key={i}
           className={`absolute rounded-full ${obj.color}`}
-          style={{ width: obj.size, height: obj.size, top: obj.top, left: obj.left }}
+          style={{
+            width: obj.size,
+            height: obj.size,
+            top: obj.top,
+            left: obj.left,
+          }}
           animate={{ y: [0, -25, 0], rotate: [0, 180, 0] }}
           transition={{
             duration: obj.duration,
@@ -137,8 +207,13 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex-1 space-y-6 text-center md:text-left"
           >
-            <h2 ref={aboutRef} className="text-4xl md:text-5xl font-bold relative inline-block">
-              <span className="text-neutral-800 dark:text-neutral-200">About </span>
+            <h2
+              ref={aboutRef}
+              className="text-4xl md:text-5xl font-bold relative inline-block"
+            >
+              <span className="text-neutral-800 dark:text-neutral-200">
+                About{" "}
+              </span>
               <span className="bg-gradient-to-r from-[#6748ff] via-purple-600 to-fuchsia-500 text-transparent bg-clip-text">
                 Me
               </span>
@@ -149,18 +224,29 @@ export default function About() {
                 className="block h-1 bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-full mt-1"
               />
             </h2>
-
             <p className="text-lg text-neutral-700 dark:text-neutral-100 leading-relaxed max-w-2xl">
-              Hi, I&apos;m <span className="font-semibold dark:text-purple-400 text-primary">Sonu Rai</span>, a passionate{" "}
-              <span className="font-semibold dark:text-purple-400 text-primary">Full-Stack Developer</span> who loves blending functionality
-              with beautiful UI. With experience in <span className="font-semibold">web & mobile app development</span>,
-              I aim to craft seamless and modern digital experiences that engage users and deliver results.
+              Hi, I&apos;m{" "}
+              <span className="font-semibold dark:text-purple-400 text-primary">
+                Sonu Rai
+              </span>
+              , a passionate{" "}
+              <span className="font-semibold dark:text-purple-400 text-primary">
+                Software Engineer & Full-Stack Developer
+              </span>{" "}
+              who loves blending functionality with beautiful UI. With
+              experience in{" "}
+              <span className="font-semibold">
+                web & mobile app development
+              </span>
+              , I aim to craft seamless and modern digital experiences that
+              engage users and deliver results.
             </p>
 
             <p className="text-lg text-neutral-700 dark:text-neutral-100 leading-relaxed max-w-2xl">
-              When I&apos;m not coding, I explore the latest in design trends, optimize performance, and build side
-              projects to sharpen my skills. I believe in clean design, efficient code, and creating products that make a
-              difference.
+              When I&apos;m not coding, I explore the latest in design trends,
+              optimize performance, and build side projects to sharpen my
+              skills. I believe in clean design, efficient code, and creating
+              products that make a difference.
             </p>
 
             {/* Skills */}
@@ -170,9 +256,10 @@ export default function About() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="flex items-center gap-4 p-4 bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 dark:from-violet-600/10 dark:to-fuchsia-600/10 rounded-xl border border-violet-300/40 dark:border-violet-700 shadow-md"
             >
-              <FaCode className="text-violet-600 dark:text-violet-400 text-2xl" />
+              <FaCode className="text-violet-600 dark:text-violet-400  h-20 w-20 sm:h-10 sm:w-10 " />
               <p className="text-neutral-700 dark:text-neutral-100 text-sm md:text-base">
-                I specialize in creating responsive websites, scalable backends, and smooth mobile applications.
+                I specialize in creating responsive websites, scalable backends,
+                and smooth mobile applications.
               </p>
             </motion.div>
           </motion.div>
@@ -205,7 +292,9 @@ export default function About() {
                 className="p-4 bg-gradient-to-tr from-violet-50 to-fuchsia-50 dark:from-violet-900/20 dark:to-fuchsia-900/20 rounded-xl shadow-lg border border-violet-200 dark:border-violet-700"
               >
                 <div className="flex items-baseline justify-between mb-2">
-                  <h4 className="font-semibold text-violet-600 dark:text-violet-400">{cert.name}</h4>
+                  <h4 className="font-semibold text-violet-600 dark:text-violet-400">
+                    {cert.name}
+                  </h4>
                   <span className="text-xs px-2 py-1 bg-violet-200/50 dark:bg-violet-700/30 rounded-full">
                     {cert.type}
                   </span>
@@ -214,7 +303,9 @@ export default function About() {
                   {cert.issuer} • {cert.date}
                 </p>
                 {cert.id && (
-                  <p className="text-xs text-neutral-500 dark:text-neutral-500 mt-1">ID: {cert.id}</p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-500 mt-1">
+                    ID: {cert.id}
+                  </p>
                 )}
               </motion.div>
             ))}
@@ -254,10 +345,18 @@ function EducationItem({ edu, idx }: { edu: Education; idx: number }) {
       </div>
 
       <div className="-ml-1">
-        <h4 className="text-xl font-bold text-violet-600 dark:text-violet-400">{edu.institution}</h4>
-        <p className="font-semibold text-neutral-700 dark:text-neutral-300">{edu.degree}</p>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">{edu.period}</p>
-        <p className="mt-1 text-neutral-700 dark:text-neutral-300">{edu.details}</p>
+        <h4 className="text-xl font-bold text-violet-600 dark:text-violet-400">
+          {edu.institution}
+        </h4>
+        <p className="font-semibold text-neutral-700 dark:text-neutral-300">
+          {edu.degree}
+        </p>
+        <p className="text-sm text-neutral-500 dark:text-neutral-400">
+          {edu.period}
+        </p>
+        <p className="mt-1 text-neutral-700 dark:text-neutral-300">
+          {edu.details}
+        </p>
         <div className="flex flex-wrap gap-2 mt-2">
           {edu.skills.map((skill: string, i: number) => (
             <span
