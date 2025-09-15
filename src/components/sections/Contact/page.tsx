@@ -37,7 +37,7 @@ export default function Contact() {
         });
         form.current.reset();
       }
-    } catch (error: any) {
+    } catch (error) {
       toast.error("Failed to send: " + error.text, {
         style: {
           color: '#ef4444',
