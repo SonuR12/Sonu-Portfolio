@@ -1,21 +1,60 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { FiMail, FiLinkedin, FiGithub } from "react-icons/fi"
-import { FaWhatsapp } from "react-icons/fa"
+import { motion } from "framer-motion";
+import { FiMail, FiLinkedin, FiGithub } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import emailjs from "emailjs-com";
+import { useRef, useState } from "react";
+import { toast, Toaster } from "sonner";
 
 export default function Contact() {
-  return (
-    <section id="contact" className="py-20 px-6 relative overflow-hidden ">
-      {/* Background Elements */}
-      {/* <div className="absolute inset-0 bg-gradient-to-tl from-white via-violet-50/50 to-violet-200/80 dark:from-neutral-950 dark:via-violet-950/30 dark:to-neutral-900/50" /> */}
+  const form = useRef<HTMLFormElement>(null);
+  const [loading, setLoading] = useState(false);
 
+  const sendEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.current) return;
+
+    try {
+      setLoading(true);
+      
+      const result = await emailjs.sendForm(
+        "service_lyp7egs",
+        "template_uvltizo",
+        form.current,
+        "m4pUhpIErQ8mMId_Z"
+      );
+
+      if (result.status === 200) {
+        toast.success("Message sent successfully!", {
+          style: {
+            color: '#22c55e',
+            background: '#fff'
+          }
+        });
+        form.current.reset();
+      }
+    } catch (error: any) {
+      toast.error("Failed to send: " + error.text, {
+        style: {
+          color: '#ef4444',
+          background: '#fff'
+        }
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section id="contact" className="py-20 px-6 relative overflow-hidden">
+      {/* Background */}
       <div className="absolute inset-0 light:bg-gradient-to-b from-white via-violet-500/90 to-neutral-50/80" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f0a_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f0a_1px,transparent_1px)] bg-[size:14px_24px]" />
-      <div className="absolute right-0 top-40 -z-10 h-[300px] w-[300px] rounded-full bg-violet-500/90 dark:bg-violet-600/90 blur-[100px] " />
+      <div className="absolute right-0 top-40 -z-10 h-[300px] w-[300px] rounded-full bg-violet-500/90 dark:bg-violet-600/90 blur-[100px]" />
 
       <div className="container mx-auto relative">
         <motion.div
@@ -40,7 +79,8 @@ export default function Contact() {
             </h2>
 
             <p className="text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto text-lg">
-              Have a project in mind? I&apos;m always open to discussing new opportunities and ideas.
+              Have a project in mind? I&apos;m always open to discussing new
+              opportunities and ideas.
             </p>
           </div>
 
@@ -58,76 +98,94 @@ export default function Contact() {
                   Contact Information
                 </h3>
                 <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  Feel free to reach out through any of these channels. I typically respond within 24 hours.
+                  Feel free to reach out through any of these channels. I
+                  typically respond within 24 hours.
                 </p>
               </div>
 
               <div className="space-y-4">
-                {[
-                  {
-                    icon: FiMail,
-                    text: "sonurai7011@gmail.com",
-                    href: "mailto:sonurai7011@gmail.com",
-                    color: "#EA4335", // Gmail Red
-                  },
-                  {
-                    icon: FaWhatsapp,
-                    text: "+91 9905757864",
-                    href: "tel:+91 9905757864",
-                    color: "#25D366", // WhatsApp Green
-                  },
-                  {
-                    icon: FiLinkedin,
-                    text: "Sonu Rai",
-                    href: "https://www.linkedin.com/in/sonu-rai-r12/",
-                    color: "#0A66C2", // LinkedIn Blue
-                  },
-                  {
-                    icon: FiGithub,
-                    text: "SonuR12",
-                    href: "https://github.com/SonuR12",
-                    color: "#333333", // GitHub Gray
-                  },
-                ].map((item, index) => (
-                 <motion.a
-  key={index}
-  href={item.href}
-  initial={{ opacity: 0, y: 10 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-  className="
-    flex items-center gap-3 p-4 rounded-xl
-    bg-white dark:bg-neutral-900/40
-    border border-gray-200 dark:border-neutral-700
-    transition-all group hover:shadow-lg
-  "
-  onMouseEnter={(e) =>
-    (e.currentTarget.style.borderColor = item.color)
-  }
-  onMouseLeave={(e) =>
-    (e.currentTarget.style.borderColor =
-      document.documentElement.classList.contains("dark")
-        ? "#374151" // dark:border-neutral-700
-        : "#e5e7eb") // border-gray-200
-  }
->
-  <span
-    className="p-2 rounded-lg transition-colors !bg-neutral-100 dark:!bg-violet-100"
-    style={{ backgroundColor: "rgba(0,0,0,0.05)", color: item.color }}
-  >
-    <item.icon className="w-5 h-5" />
-  </span>
-  <span className="text-neutral-700 dark:text-neutral-300 font-medium">
-    {item.text}
-  </span>
-</motion.a>
+                {/* Email */}
+                <motion.a
+                  href="mailto:sonurai7011@gmail.com"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
+                  border border-gray-200 dark:border-neutral-700 transition-all 
+                  hover:shadow-lg hover:border-[#EA4335] dark:hover:border-[#EA4335]"
+                >
+                  <span className="p-2 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#EA4335]">
+                    <FiMail className="w-5 h-5" />
+                  </span>
+                  <span className="text-neutral-700 dark:text-neutral-300 font-medium">
+                    sonurai7011@gmail.com
+                  </span>
+                </motion.a>
 
-                ))}
+                {/* WhatsApp */}
+                <motion.a
+                  href="tel:+919905757864"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
+                  border border-gray-200 dark:border-neutral-700 transition-all 
+                  hover:shadow-lg hover:border-[#25D366] dark:hover:border-[#25D366]"
+                >
+                  <span className="p-2 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#25D366]">
+                    <FaWhatsapp className="w-5 h-5" />
+                  </span>
+                  <span className="text-neutral-700 dark:text-neutral-300 font-medium">
+                    +91 9905757864
+                  </span>
+                </motion.a>
+
+                {/* LinkedIn */}
+                <motion.a
+                  href="https://www.linkedin.com/in/sonu-rai-r12/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
+                  border border-gray-200 dark:border-neutral-700 transition-all 
+                  hover:shadow-lg hover:border-[#0A66C2] dark:hover:border-[#0A66C2]"
+                >
+                  <span className="p-2 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#0A66C2]">
+                    <FiLinkedin className="w-5 h-5" />
+                  </span>
+                  <span className="text-neutral-700 dark:text-neutral-300 font-medium">
+                    Sonu Rai
+                  </span>
+                </motion.a>
+
+                {/* GitHub */}
+                <motion.a
+                  href="https://github.com/SonuR12"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.5 }}
+                  className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
+                  border border-gray-200 dark:border-neutral-700 transition-all 
+                  hover:shadow-lg hover:border-[#333333] dark:hover:border-[#b8b8b8]"
+                >
+                  <span className="p-2 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#333333]">
+                    <FiGithub className="w-5 h-5" />
+                  </span>
+                  <span className="text-neutral-700 dark:text-neutral-300 font-medium">
+                    SonuR12
+                  </span>
+                </motion.a>
               </div>
             </motion.div>
 
             {/* Contact Form */}
             <motion.form
+              ref={form}
+              onSubmit={sendEmail}
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
@@ -137,44 +195,58 @@ export default function Contact() {
               <h3 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 mb-6">
                 Send a Message
               </h3>
+
               <div className="space-y-2">
                 <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
                   Name
                 </label>
                 <Input
+                  name="name"
+                  autoComplete="off"
                   className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50"
                   placeholder="Your name"
+                  required
                 />
               </div>
+
               <div className="space-y-2">
                 <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
                   Email
                 </label>
                 <Input
+                  name="email"
                   type="email"
                   className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50"
                   placeholder="your.email@example.com"
+                  required
                 />
               </div>
+
               <div className="space-y-2">
                 <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
                   Message
                 </label>
                 <Textarea
+                  name="message"
                   className="rounded-lg border-violet-200 dark:border-violet-800/50 focus:ring-violet-500 bg-white/50 dark:bg-neutral-800/50 min-h-[120px]"
                   placeholder="Your message..."
+                  required
                 />
               </div>
+
               <Button
+                type="submit"
                 size="lg"
-                className="w-full rounded-xl bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-white shadow-lg shadow-violet-600/20 hover:shadow-violet-600/40 transition-all"
+                disabled={loading}
+                className="w-full rounded-md cursor-pointer bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-white shadow-lg shadow-violet-600/20 hover:shadow-violet-600/40 transition-all disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                Send Message
+                {loading ? "Sending..." : "Send Message"}
               </Button>
             </motion.form>
           </div>
         </motion.div>
+          <Toaster />
       </div>
     </section>
-  )
+  );
 }
