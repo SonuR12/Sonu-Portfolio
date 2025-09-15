@@ -38,7 +38,7 @@ export default function Contact() {
         form.current.reset();
       }
     } catch (error) {
-      toast.error("Failed to send: " + error.text, {
+      toast.error("Failed to send, use email to send message" , {
         style: {
           color: '#ef4444',
           background: '#fff'
