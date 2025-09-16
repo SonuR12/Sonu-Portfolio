@@ -169,7 +169,7 @@ export default function Home() {
             <Section />
           </main>
 
-          <footer className="w-full border-t border-violet-200 dark:border-violet-800/20 py-3 px-6 
+          <footer className="w-full border-t border-violet-200 dark:border-violet-800/20 pt-3 px-6 
                              bg-gradient-to-r from-white to-violet-50 
                              dark:from-neutral-800 dark:to-violet-900/40">
             <div className="max-w-6xl mx-auto sm:ml-4 md:ml-12 flex flex-col sm:flex-row 
