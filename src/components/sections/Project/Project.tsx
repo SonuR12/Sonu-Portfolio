@@ -19,14 +19,14 @@ import ProjectSkeleton from "./SkeletonGrid"
 const floatingObjects = [
   // Top objects
   { type: "circle", size: 40, top: "5%", left: "10%", color: "bg-purple-500/30", duration: 6, delay: 0 },
-  { type: "hexagon", size: 60, top: "10%", left: "80%", color: "bg-violet-400/30", duration: 8, delay: 1 },
-  { type: "triangle", size: 50, top: "15%", left: "30%", color: "bg-pink-400/30", duration: 5, delay: 0.5 },
-  { type: "square", size: 30, top: "20%", left: "60%", color: "bg-indigo-400/40", duration: 7, delay: 0.8 },
+  // { type: "hexagon", size: 60, top: "5%", left: "80%", color: "bg-violet-400/30", duration: 8, delay: 1 },
+  // { type: "triangle", size: 50, top: "0%", left: "100%", color: "bg-pink-400/90", duration: 5, delay: 0.5 },
+  { type: "square", size: 30, top: "10%", left: "60%", color: "bg-indigo-400/40", duration: 7, delay: 0.8 },
 
   // Bottom objects
   { type: "hexagon", size: 70, top: "75%", left: "15%", color: "bg-teal-400/20", duration: 9, delay: 1.2 },
-  { type: "triangle", size: 45, top: "80%", left: "70%", color: "bg-yellow-400/20", duration: 10, delay: 0.6 },
-  { type: "circle", size: 35, top: "85%", left: "40%", color: "bg-red-400/30", duration: 7, delay: 1.5 },
+  // { type: "triangle", size: 45, top: "100%", left: "0%", color: "bg-yellow-400/20", duration: 10, delay: 0.6 },
+  // { type: "circle", size: 35, top: "85%", left: "40%", color: "bg-red-400/30", duration: 7, delay: 1.5 },
   { type: "square", size: 80, top: "90%", left: "55%", color: "bg-violet-300/20", duration: 12, delay: 0 },
 ]
 
@@ -291,6 +291,8 @@ export default function Project() {
               </motion.div>
             ))}
           </motion.div>
+
+          {/* <div>Some Repos ar not display due to incomplete</div> */}
         </AnimatePresence>
 
         {/* Pagination */}
