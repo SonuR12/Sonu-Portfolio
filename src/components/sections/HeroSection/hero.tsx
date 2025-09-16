@@ -27,7 +27,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative h-full md:h-screen flex items-center justify-center overflow-hidden pb-10 xl:pb-0"
+      className="relative h-full xl:h-screen flex items-center justify-center overflow-hidden pb-10 xl:pb-0"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-white via-violet-50/50 to-neutral-50/80 dark:from-neutral-950 dark:via-violet-950/30 dark:to-neutral-900/50" />
 
@@ -104,13 +104,13 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.15),transparent)] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.3),transparent)]" />
 
       <div className="relative z-10 container mx-auto px-6 mt-10 h-full flex items-center">
-        <div className="flex justify-between items-center gap-10 flex-col-reverse md:flex-row w-full">
+        <div className="flex justify-between items-center gap-10 sm:gap-0 xl:gap-10 flex-col-reverse xl:flex-row w-full">
           {/* Left text */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-8 flex-1 sm:-mt-10"
+            className="space-y-8 flex-1 "
           >
             {/* Badge */}
             <motion.div
@@ -222,7 +222,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative flex-1 max-w-lg"
+            className="relative flex-1 max-w-lg sm:ml-12 xl:mr-0 sm:mt-10 xl:mt-0"
           >
             <div className="relative w-full h-full mx-auto">
               {/* Decorative Background */}
