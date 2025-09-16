@@ -186,7 +186,7 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
                 </Button>
                 {active.homepage && (
                   <Button asChild>
-                    <a href={active.homepage} target="_blank" rel="noopener noreferrer">
+                    <a href={active.homepage} target="_blank" rel="noopener noreferrer" className="text-white">
                       Live Demo
                     </a>
                   </Button>
