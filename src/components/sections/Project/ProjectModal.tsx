@@ -74,7 +74,7 @@ export default function ProjectModal({ active, setActive, readme, contributors, 
                 onClick={() => setActive(null)}
                 variant="ghost"
                 size="icon"
-                className="absolute top-4 right-4 bg-whit cursor-pointer dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-violet-600 dark:text-white rounded-full shadow-sm"
+                className="absolute top-4 right-4 bg-white cursor-pointer dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-violet-600 dark:text-white rounded-full shadow-sm"
               >
                 <IoClose size={24} />
               </Button>
