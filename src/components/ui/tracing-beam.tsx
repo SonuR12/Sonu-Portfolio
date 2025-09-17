@@ -34,36 +34,42 @@ export const TracingBeam = ({
   }, [])
 
   useEffect(() => {
-    const sections = ["home",'about', "skills", "project", "contact"]
+    const sections = ["home", "about", "skills", "project", "contact"]
+    let ticking = false
 
     const handleScroll = () => {
-      const scrollTop = window.scrollY
-      const windowHeight = window.innerHeight
-      const documentHeight = document.documentElement.scrollHeight
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollTop = window.scrollY
+          const windowHeight = window.innerHeight
 
-      setIsVisible(scrollTop > 100)
+          setIsVisible(scrollTop > 100)
 
-      sections.forEach((sectionId, index) => {
-        const element = document.getElementById(sectionId)
-        if (!element) return
+          sections.forEach((sectionId, index) => {
+            const element = document.getElementById(sectionId)
+            if (!element) return
 
-        const rect = element.getBoundingClientRect()
-        const elementTop = scrollTop + rect.top
-        const elementHeight = rect.height
+            const rect = element.getBoundingClientRect()
+            const elementTop = scrollTop + rect.top
+            const elementHeight = rect.height
 
-        if (
-          scrollTop >= elementTop - windowHeight * 0.3 &&
-          scrollTop < elementTop + elementHeight - windowHeight * 0.3
-        ) {
-          setCurrentSection(sectionId)
+            if (
+              scrollTop >= elementTop - windowHeight * 0.3 &&
+              scrollTop < elementTop + elementHeight - windowHeight * 0.3
+            ) {
+              setCurrentSection(sectionId)
 
-          const sectionScrollProgress = Math.max(
-            0,
-            Math.min(1, (scrollTop - elementTop + windowHeight * 0.3) / elementHeight),
-          )
-          setSectionProgress((index + sectionScrollProgress) / sections.length)
-        }
-      })
+              const sectionScrollProgress = Math.max(
+                0,
+                Math.min(1, (scrollTop - elementTop + windowHeight * 0.3) / elementHeight),
+              )
+              setSectionProgress((index + sectionScrollProgress) / sections.length)
+            }
+          })
+          ticking = false
+        })
+        ticking = true
+      }
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })

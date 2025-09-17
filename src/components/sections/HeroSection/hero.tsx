@@ -16,6 +16,14 @@ export default function HeroSection() {
     "⚡ Full Stack Developer",
   ];
   const [currentRole, setCurrentRole] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -36,68 +44,60 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8b5cf6_1px,transparent_1px),linear-gradient(to_bottom,#8b5cf6_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
       </div>
 
-      {/* Floating geometric shapes */}
+      {/* Floating geometric shapes - different animations for mobile/desktop */}
       <motion.div
-        animate={{ y: [0, -20, 0], rotate: [0, 180, 360] }}
-        transition={{
+        animate={isMobile ? {} : { y: [0, -20, 0], rotate: [0, 180, 360] }}
+        transition={isMobile ? {} : {
           duration: 20,
           repeat: Number.POSITIVE_INFINITY,
           ease: "linear",
         }}
-        className="absolute top-20 left-10 w-32 h-32 border-2 border-violet-300/30 dark:border-violet-600/30 rounded-full"
-        style={{ willChange: "transform", transform: "translate3d(0,0,0)" }}
+        className="absolute top-20 left-10 w-32 h-32 border-2 border-violet-300/30 dark:border-violet-600/30 rounded-full hidden md:block"
       />
       <motion.div
-        animate={{ y: [0, 30, 0], rotate: [0, -180, -360] }}
-        transition={{
+        animate={isMobile ? {} : { y: [0, 30, 0], rotate: [0, -180, -360] }}
+        transition={isMobile ? {} : {
           duration: 25,
           repeat: Number.POSITIVE_INFINITY,
           ease: "linear",
         }}
-        className="absolute bottom-32 left-1/2 top-1/2 w-0 h-0"
+        className="absolute bottom-32 left-1/2 top-1/2 w-0 h-0 hidden md:block"
         style={{
           borderLeft: "40px solid transparent",
           borderRight: "40px solid transparent",
           borderBottom: "70px solid rgba(168, 85, 247, 0.3)",
-          willChange: "transform",
-          transform: "translate3d(0,0,0)",
         }}
       />
       <motion.div
-        animate={{ y: [0, -15, 0], x: [0, 10, 0] }}
-        transition={{
+        animate={isMobile ? {} : { y: [0, -15, 0], x: [0, 10, 0] }}
+        transition={isMobile ? {} : {
           duration: 15,
           repeat: Number.POSITIVE_INFINITY,
           ease: "easeInOut",
         }}
-        className="absolute bottom-1/8 left-1/3 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 blur-sm"
+        className="absolute bottom-1/8 left-1/3 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 blur-sm hidden md:block"
         style={{
-          transform: "rotate(45deg) translate3d(0,0,0)",
+          transform: "rotate(45deg)",
           borderRadius: "0.25rem",
-          willChange: "transform",
         }}
       />
-
       <motion.div
-        animate={{ y: [0, 30, 0], rotate: [0, -180, -360] }}
-        transition={{
+        animate={isMobile ? {} : { y: [0, 30, 0], rotate: [0, -180, -360] }}
+        transition={isMobile ? {} : {
           duration: 25,
           repeat: Number.POSITIVE_INFINITY,
           ease: "linear",
         }}
-        className="absolute bottom-32 right-16 w-24 h-24 border-2 border-purple-300/30 dark:border-purple-600/30 rounded-lg rotate-45"
-        style={{ willChange: "transform", transform: "translate3d(0,0,0)" }}
+        className="absolute bottom-32 right-16 w-24 h-24 border-2 border-purple-300/30 dark:border-purple-600/30 rounded-lg rotate-45 hidden md:block"
       />
-
       <motion.div
-        animate={{ y: [0, -15, 0], x: [0, 10, 0] }}
-        transition={{
+        animate={isMobile ? {} : { y: [0, -15, 0], x: [0, 10, 0] }}
+        transition={isMobile ? {} : {
           duration: 15,
           repeat: Number.POSITIVE_INFINITY,
           ease: "easeInOut",
         }}
-        className="absolute top-1/3 right-1/4 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 rounded-full blur-sm"
-        style={{ willChange: "transform", transform: "translate3d(0,0,0)" }}
+        className="absolute top-1/3 right-1/4 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 rounded-full blur-sm hidden md:block"
       />
 
       {/* Radial gradient overlay */}
@@ -107,16 +107,16 @@ export default function HeroSection() {
         <div className="flex justify-between items-center gap-10 sm:gap-0 xl:gap-10 flex-col-reverse xl:flex-row w-full">
           {/* Left text */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: isMobile ? 10 : 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-8 flex-1 "
+            transition={{ duration: isMobile ? 0.5 : 0.8, ease: "easeOut" }}
+            className="space-y-8 flex-1"
           >
             {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: isMobile ? 0 : -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
+              transition={{ delay: isMobile ? 0.1 : 0.2, duration: isMobile ? 0.4 : 0.8 }}
               className="flex items-center gap-2"
             >
               <span className="flex items-center gap-2 px-3 py-1 text-sm bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-400 rounded-full border border-violet-200 dark:border-violet-800">
@@ -138,12 +138,10 @@ export default function HeroSection() {
               {/* Dynamic Roles */}
               <motion.p
                 key={currentRole}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.6 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.4 }}
                 className="text-xl font-medium text-primary dark:text-violet-400 flex items-center gap-2"
-                style={{ willChange: "opacity, transform" }}
               >
                 {roles[currentRole]}
               </motion.p>
@@ -219,14 +217,14 @@ export default function HeroSection() {
 
           {/* Right image stack */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 0, scale: isMobile ? 0.98 : 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: isMobile ? 0.5 : 0.8, delay: isMobile ? 0.1 : 0.2 }}
             className="relative flex-1 max-w-lg sm:ml-12 xl:mr-0 sm:mt-10 xl:mt-0"
           >
             <div className="relative w-full h-full mx-auto">
               {/* Decorative Background */}
-              <div className="absolute inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 animate-pulse" />
+              <div className={`absolute inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 ${isMobile ? '' : 'animate-pulse'}`} />
 
               <div className="relative w-[500px] h-[330px] sm:h-[500px] mx-auto">
                 {/* Main Center Image (picture1) → hidden on small screens */}
@@ -240,23 +238,24 @@ export default function HeroSection() {
                     src="/Images/profile_picture1.png"
                     alt="Main Portfolio"
                     fill
-                    className="object-cover hover:scale-105 transition-transform duration-500"
+                    className="object-cover sm:hover:scale-105 sm:transition-transform sm:duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-violet-600/20 to-transparent" />
                 </motion.div>
 
                 {/* Left Side Image (picture2) → always visible, centered on mobile */}
                 <motion.div
-                  initial={{ opacity: 0, x: -50 }}
+                  initial={{ opacity: 0, x: isMobile ? 0 : -50 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.6, duration: 0.6 }}
-                  className="absolute w-1/2 sm:w-40 aspect-[4/5] top-8 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:-left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-0 sm:rotate-[-8deg] hover:sm:rotate-[-4deg] transition-transform duration-300"
+                  transition={{ delay: isMobile ? 0.2 : 0.6, duration: isMobile ? 0.4 : 0.6 }}
+                  className="absolute w-1/2 sm:w-40 aspect-[4/5] top-8 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:-left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-0 sm:rotate-[-8deg] sm:hover:rotate-[-4deg] sm:transition-transform sm:duration-300"
                 >
                   <Image
                     src="/Images/profile_picture2.png"
                     alt="Portfolio Side 1"
                     fill
                     className="object-cover"
+                    priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-br from-purple-500/30 to-transparent" />
                 </motion.div>
@@ -266,7 +265,7 @@ export default function HeroSection() {
                   initial={{ opacity: 0, x: 50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.8, duration: 0.6 }}
-                  className="absolute w-40 h-48 top-8 right-3 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[8deg] hover:rotate-[4deg] transition-transform duration-300 hidden sm:block"
+                  className="absolute w-40 h-48 top-8 right-3 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[8deg] sm:hover:rotate-[4deg] sm:transition-transform sm:duration-300 hidden sm:block"
                 >
                   <Image
                     src="/Images/profile_picture3.png"
@@ -277,36 +276,43 @@ export default function HeroSection() {
                   <div className="absolute inset-0 bg-gradient-to-bl from-fuchsia-500/30 to-transparent" />
                 </motion.div>
 
-                {/* Floating Elements */}
-                <motion.div
-                  animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
-                  transition={{
-                    duration: 4,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute w-6 h-6 bg-violet-400 rounded-full top-0 right-20 opacity-60"
-                />
-                <motion.div
-                  animate={{ y: [0, 15, 0], rotate: [0, -5, 0] }}
-                  transition={{
-                    duration: 3,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: "easeInOut",
-                    delay: 1,
-                  }}
-                  className="absolute w-4 h-4 bg-purple-400 rounded-full bottom-4 left-8 opacity-60"
-                />
-                <motion.div
-                  animate={{ y: [0, -8, 0], x: [0, 5, 0] }}
-                  transition={{
-                    duration: 5,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: "easeInOut",
-                    delay: 2,
-                  }}
-                  className="absolute w-3 h-3 bg-fuchsia-400 rounded-full top-16 left-4 opacity-60"
-                />
+                {/* Floating Elements - disabled on mobile */}
+                {!isMobile && (
+                  <>
+                    <motion.div
+                      animate={{ y: [0, -10, 0] }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        repeatType: "reverse",
+                        ease: "easeInOut",
+                      }}
+                      className="absolute w-6 h-6 bg-violet-400 rounded-full top-0 right-20 opacity-60"
+                    />
+                    <motion.div
+                      animate={{ y: [0, 15, 0] }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        repeatType: "reverse",
+                        ease: "easeInOut",
+                        delay: 1,
+                      }}
+                      className="absolute w-4 h-4 bg-purple-400 rounded-full bottom-4 left-8 opacity-60"
+                    />
+                    <motion.div
+                      animate={{ y: [0, -8, 0] }}
+                      transition={{
+                        duration: 5,
+                        repeat: Infinity,
+                        repeatType: "reverse",
+                        ease: "easeInOut",
+                        delay: 2,
+                      }}
+                      className="absolute w-3 h-3 bg-fuchsia-400 rounded-full top-16 left-4 opacity-60"
+                    />
+                  </>
+                )}
               </div>
             </div>
           </motion.div>

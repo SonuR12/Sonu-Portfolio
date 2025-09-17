@@ -33,14 +33,13 @@ const skills = [
 ];
 
 const floatingObjects = [
-  { size: 24, top: "10%", left: "15%", color: "bg-purple-500/30", duration: 6, delay: 0 },
-  { size: 40, top: "70%", left: "80%", color: "bg-violet-400/40", duration: 8, delay: 1 },
-  { size: 32, top: "50%", left: "5%", color: "bg-pink-400/30", duration: 5, delay: 0.5 },
-  { size: 20, top: "30%", left: "60%", color: "bg-indigo-400/40", duration: 7, delay: 0.8 },
-  { size: 28, top: "20%", left: "75%", color: "bg-teal-400/30", duration: 9, delay: 1.2 },
-  { size: 36, top: "60%", left: "25%", color: "bg-yellow-400/20", duration: 10, delay: 0.6 },
-  { size: 22, top: "80%", left: "40%", color: "bg-red-400/30", duration: 7, delay: 1.5 },
-  { size: 50, top: "15%", left: "50%", color: "bg-violet-300/20", duration: 12, delay: 0 },
+  { type: "circle", size: 40, top: "70%", left: "80%", color: "bg-violet-400/40", duration: 8, delay: 1 },
+  { type: "square", size: 32, top: "50%", left: "5%", color: "bg-pink-400/30", duration: 5, delay: 0.5 },
+  // { type: "triangle", size: 36, top: "60%", left: "25%", color: "bg-yellow-400/20", duration: 10, delay: 0.6 },
+  { type: "circle", size: 50, top: "15%", left: "50%", color: "bg-violet-300/20", duration: 12, delay: 0 },
+  { type: "square", size: 28, top: "25%", left: "90%", color: "bg-blue-400/30", duration: 7, delay: 2 },
+  // { type: "triangle", size: 42, top: "75%", left: "15%", color: "bg-purple-400/25", duration: 9, delay: 1.5 },
+  { type: "circle", size: 35, top: "35%", left: "75%", color: "bg-indigo-400/35", duration: 6, delay: 0.8 },
 ];
 
 export default function Skills() {
@@ -63,43 +62,63 @@ export default function Skills() {
   return (
     <section id="skills" className="relative py-20 px-6 overflow-hidden">
       {/* Floating and rotating animated objects */}
-      {floatingObjects.map((obj, i) => (
-        <motion.div
-          key={i}
-          className={`absolute rounded-full ${obj.color}`}
-          style={{ width: obj.size, height: obj.size, top: obj.top, left: obj.left }}
-          animate={{ y: [0, -25, 0], rotate: [0, 180, 0] }}
-          transition={{
-            duration: obj.duration,
-            repeat: Infinity,
-            repeatType: "mirror",
-            ease: "easeInOut",
-            delay: obj.delay,
-          }}
-        />
-      ))}
+      {floatingObjects.map((obj, i) => {
+        const isCircle = obj.type === "circle";
+        const isSquare = obj.type === "square";
+        const isTriangle = obj.type === "triangle";
+        
+        return (
+          <motion.div
+            key={`${obj.type}-${obj.top}-${obj.left}-${i}`}
+            className={`absolute will-change-transform ${
+              isCircle ? "rounded-full" : ""
+            } ${obj.color}`}
+            style={{
+              width: isTriangle ? 0 : obj.size,
+              height: isTriangle ? 0 : obj.size,
+              top: obj.top,
+              left: obj.left,
+              ...(isTriangle && {
+                borderLeft: `${obj.size/2}px solid transparent`,
+                borderRight: `${obj.size/2}px solid transparent`,
+                borderBottom: `${obj.size}px solid currentColor`,
+                backgroundColor: "transparent",
+              }),
+            }}
+            animate={{
+              y: isCircle ? [0, -35, 0] : [0, -25, 0],
+              rotate: isSquare || isTriangle ? [0, 360] : 0,
+            }}
+            transition={{
+              y: {
+                duration: obj.duration,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut",
+                delay: obj.delay,
+              },
+              rotate: {
+                duration: isSquare ? obj.duration * 1.2 : obj.duration * 1.8,
+                repeat: Infinity,
+                ease: "linear",
+                delay: obj.delay + 0.5,
+              },
+            }}
+          />
+        );
+      })}
 
       {/* Additional animated background shapes */}
       <div className="absolute inset-0 z-0">
         <motion.div
-          animate={{ y: [0, -20, 0], x: [0, 15, 0], rotate: [0, 15, -15] }}
-          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-10 left-10 w-40 h-40 bg-purple-400/20 rounded-full blur-3xl"
+          animate={{ y: [0, -20, 0] }}
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+          className="absolute top-10 left-10 w-40 h-40 bg-purple-400/20 rounded-full blur-3xl will-change-transform"
         />
         <motion.div
-          animate={{ y: [0, 20, 0], x: [0, -10, 0], rotate: [0, -30, 30] }}
-          transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-20 right-20 w-32 h-32 bg-violet-400/30 rounded-full blur-2xl"
-        />
-        <motion.div
-          animate={{ y: [0, -15, 0], rotate: [0, 180, 360] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 left-1/2 w-20 h-20 border-2 border-purple-300/30 rounded-full"
-        />
-        <motion.div
-          animate={{ y: [0, 10, 0], x: [0, 5, 0], rotate: [0, 15, -15] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-10 left-1/3 w-24 h-24 bg-pink-400/20 rounded-full blur-xl"
+          animate={{ y: [0, 20, 0] }}
+          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          className="absolute bottom-20 right-20 w-32 h-32 bg-violet-400/30 rounded-full blur-2xl will-change-transform"
         />
       </div>
 

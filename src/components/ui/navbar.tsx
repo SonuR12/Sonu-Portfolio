@@ -20,24 +20,32 @@ const Navbar = () => {
 
   // Scroll detection + hide on scroll down
   useEffect(() => {
+    let ticking = false;
+    
     const handleScroll = () => {
-      const currentScrollPos = window.scrollY;
-      const isScrollingDown = currentScrollPos > prevScrollPos;
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const currentScrollPos = window.scrollY;
+          const isScrollingDown = currentScrollPos > prevScrollPos;
 
-      setIsVisible(currentScrollPos < 100 ? true : !isScrollingDown);
-      setPrevScrollPos(currentScrollPos);
+          setIsVisible(currentScrollPos < 100 ? true : !isScrollingDown);
+          setPrevScrollPos(currentScrollPos);
 
-      // Active section detection
-      for (const item of navItems) {
-        const section = document.querySelector(item.href);
-        if (
-          section &&
-          section.getBoundingClientRect().top <= 150 &&
-          section.getBoundingClientRect().bottom > 150
-        ) {
-          setActiveSection(item.href);
-          break;
-        }
+          // Active section detection
+          for (const item of navItems) {
+            const section = document.querySelector(item.href);
+            if (
+              section &&
+              section.getBoundingClientRect().top <= 150 &&
+              section.getBoundingClientRect().bottom > 150
+            ) {
+              setActiveSection(item.href);
+              break;
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
@@ -80,7 +88,7 @@ const Navbar = () => {
         >
           <nav
             ref={navRef}
-            className="w-fit mx-auto backdrop-blur-lg bg-white/10 dark:bg-black/20 shadow-lg rounded-xl sm:rounded-full border border-white/20 dark:border-white/5 py-1 px-1 sm:px-2 sm:py-2 flex justify-between items-center"
+            className="w-fit mx-auto backdrop-blur-lg bg-white/10 dark:bg-black/20 shadow-lg rounded-xl sm:rounded-full border border-white/20 dark:border-white/5 py-1 px-1 sm:px-1 sm:py-0 flex justify-between items-center"
           >
             {/* Desktop Navigation */}
             <div className="hidden sm:flex justify-center items-center gap-2 bg-transparent">
@@ -109,10 +117,11 @@ const Navbar = () => {
 
 
           {/* Mobile Navigation (Hamburger Menu) */}
-          <div className="sm:hidden ">
+          <div className="sm:hidden z-100 flex items-center">
+            <ThemeToggle />
             <button
               onClick={() => setIsOpen(true)}
-              className="flex flex-col justify-end items-end gap-1 bg-transparent p-2 rounded-md drop-shadow-xl"
+              className="flex flex-col justify-end items-end gap-1 bg-transparent p-2 rounded-md drop-shadow-xl border border-violet-500"
               aria-label="Open navigation menu"
             >
               <div className="w-4 h-[2px] bg-primary rounded" />
@@ -122,7 +131,7 @@ const Navbar = () => {
 
             {/* Slide-in Mobile Menu */}
             <main
-              className={`absolute top-10 right-0 z-100 w-36 shadow-xl backdrop-blur-xl rounded-md py-4 px-3 transition-all duration-300 ease-in-out bg-gradient-to-br from-white via-violet-200/90 to-neutral-200/90 dark:from-neutral-950 dark:via-violet-950/90 dark:to-neutral-900/90
+              className={`absolute top-0 right-0 z-50 w-36 shadow-xl backdrop-blur-xl rounded-md py-4 px-3 transition-all duration-300 ease-in-out bg-gradient-to-br from-white via-violet-200/90 to-neutral-200/90 dark:from-neutral-950 dark:via-violet-950/90 dark:to-neutral-900/90
                 transform ${
                   isOpen
                     ? "translate-y-0 opacity-100"
@@ -138,7 +147,7 @@ const Navbar = () => {
                       <button
                         key={item.name}
                         onClick={() => scrollToSection(item.href)}
-                        className={`px-2 py-1 w-fit text-left rounded-sm sm:rounded-md text-sm font-medium transition-all duration-200 ${
+                        className={`px-2 py-1 w-fit text-left z-50 rounded-sm sm:rounded-md text-sm font-medium transition-all duration-200 ${
                           isActive
                             ? "bg-gradient-to-br from-[#6748FF] via-[#5a3ee0] to-[#4c32c7] hover:brightness-110 text-white"
                             : "text-primary hover:text-white hover:bg-black"
@@ -165,9 +174,7 @@ const Navbar = () => {
                 
           </nav>
 
-          <div className="sm:hidden absolute top-1 right-19 z-0">
-            <ThemeToggle />
-          </div>
+        
         </motion.div>
       )}
     </AnimatePresence>

@@ -52,7 +52,7 @@ export default function Contact() {
   return (
     <section id="contact" className="py-20 px-6 relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 light:bg-gradient-to-b from-white via-violet-500/90 to-neutral-50/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white via-violet-50/30 to-neutral-50/80 dark:from-neutral-950 dark:via-violet-950/20 dark:to-neutral-900/80" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f0a_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f0a_1px,transparent_1px)] bg-[size:14px_24px]" />
       <div className="absolute right-0 top-40 -z-10 h-[300px] w-[300px] rounded-full bg-violet-500/90 dark:bg-violet-600/90 blur-[100px]" />
 

@@ -17,58 +17,16 @@ import ProjectSkeleton from "./SkeletonGrid"
 
 // Floating geometric objects
 const floatingObjects = [
-  // Top objects
   { type: "circle", size: 40, top: "5%", left: "10%", color: "bg-purple-500/30", duration: 6, delay: 0 },
-  // { type: "hexagon", size: 60, top: "5%", left: "80%", color: "bg-violet-400/30", duration: 8, delay: 1 },
-  // { type: "triangle", size: 50, top: "0%", left: "100%", color: "bg-pink-400/90", duration: 5, delay: 0.5 },
   { type: "square", size: 30, top: "10%", left: "60%", color: "bg-indigo-400/40", duration: 7, delay: 0.8 },
-
-  // Bottom objects
-  { type: "hexagon", size: 70, top: "75%", left: "15%", color: "bg-teal-400/20", duration: 9, delay: 1.2 },
-  // { type: "triangle", size: 45, top: "100%", left: "0%", color: "bg-yellow-400/20", duration: 10, delay: 0.6 },
-  // { type: "circle", size: 35, top: "85%", left: "40%", color: "bg-red-400/30", duration: 7, delay: 1.5 },
-  { type: "square", size: 80, top: "90%", left: "55%", color: "bg-violet-300/20", duration: 12, delay: 0 },
+  // { type: "triangle", size: 45, top: "75%", left: "15%", color: "bg-teal-400/20", duration: 9, delay: 1.2 },
+  { type: "square", size: 35, top: "90%", left: "55%", color: "bg-violet-300/20", duration: 12, delay: 0 },
+  { type: "circle", size: 32, top: "20%", left: "85%", color: "bg-pink-400/25", duration: 8, delay: 1.5 },
+  // { type: "triangle", size: 38, top: "60%", left: "5%", color: "bg-blue-400/30", duration: 10, delay: 0.5 },
+  { type: "square", size: 28, top: "40%", left: "90%", color: "bg-yellow-400/25", duration: 7, delay: 2 },
 ]
 
-// Function to render shapes
-const Shape = ({ type, size, color }: { type: string; size: number; color: string }) => {
-  switch (type) {
-    case "circle":
-      return <div className={`${color} rounded-full`} style={{ width: size, height: size }} />
-    case "square":
-      return <div className={`${color}`} style={{ width: size, height: size }} />
-    case "triangle":
-      return (
-        <div
-          style={{
-            width: 0,
-            height: 0,
-            borderLeft: size / 2,
-            borderRight: size / 2,
-            borderBottom: size,
-            borderLeftColor: "transparent",
-            borderRightColor: "transparent",
-            borderBottomColor: color.split("/")[0] || "currentColor",
-            position: "absolute",
-          }}
-        />
-      )
-    case "hexagon":
-      return (
-        <div
-          style={{
-            width: size,
-            height: size * (Math.sqrt(3) / 2),
-            backgroundColor: color.split("/")[0] || "currentColor",
-            clipPath: "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
-            position: "absolute",
-          }}
-        />
-      )
-    default:
-      return null
-  }
-}
+
 
 export default function Project() {
   const [repos, setRepos] = useState<Repository[]>([])
@@ -81,7 +39,16 @@ export default function Project() {
   const [contributors, setContributors] = useState<Contributor[]>([])
   const [repoDetails, setRepoDetails] = useState<{ [key: string]: RepoDetails }>({})
   const id = useId()
-  const itemsPerPage = window?.innerWidth < 640 ? 4 : 6
+  const [itemsPerPage, setItemsPerPage] = useState(6)
+
+  useEffect(() => {
+    const updateItemsPerPage = () => {
+      setItemsPerPage(window.innerWidth < 640 ? 4 : 6)
+    }
+    updateItemsPerPage()
+    window.addEventListener('resize', updateItemsPerPage)
+    return () => window.removeEventListener('resize', updateItemsPerPage)
+  }, [])
 
   useEffect(() => {
     async function loadRepos() {
@@ -135,23 +102,51 @@ export default function Project() {
   return (
     <section className="relative px-5 pt-10 overflow-hidden">
       {/* Floating Shapes */}
-      {floatingObjects.map((obj, i) => (
-        <motion.div
-          key={i}
-          className="absolute"
-          style={{ top: obj.top, left: obj.left }}
-          animate={{ y: [0, -30, 0], rotate: [0, 180, 0] }}
-          transition={{
-            duration: obj.duration,
-            repeat: Infinity,
-            repeatType: "mirror",
-            ease: "easeInOut",
-            delay: obj.delay,
-          }}
-        >
-          <Shape type={obj.type} size={obj.size} color={obj.color} />
-        </motion.div>
-      ))}
+      {floatingObjects.map((obj, i) => {
+        const isCircle = obj.type === "circle";
+        const isSquare = obj.type === "square";
+        const isTriangle = obj.type === "triangle";
+        
+        return (
+          <motion.div
+            key={`${obj.type}-${obj.top}-${obj.left}-${i}`}
+            className={`absolute will-change-transform ${
+              isCircle ? "rounded-full" : ""
+            } ${obj.color}`}
+            style={{
+              width: isTriangle ? 0 : obj.size,
+              height: isTriangle ? 0 : obj.size,
+              top: obj.top,
+              left: obj.left,
+              ...(isTriangle && {
+                borderLeft: `${obj.size/2}px solid transparent`,
+                borderRight: `${obj.size/2}px solid transparent`,
+                borderBottom: `${obj.size}px solid currentColor`,
+                backgroundColor: "transparent",
+              }),
+            }}
+            animate={{
+              y: isCircle ? [0, -40, 0] : [0, -30, 0],
+              rotate: isSquare || isTriangle ? [0, 360] : 0,
+            }}
+            transition={{
+              y: {
+                duration: obj.duration,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut",
+                delay: obj.delay,
+              },
+              rotate: {
+                duration: isSquare ? obj.duration * 1.3 : obj.duration * 2,
+                repeat: Infinity,
+                ease: "linear",
+                delay: obj.delay + 1,
+              },
+            }}
+          />
+        );
+      })}
 
       {/* Title */}
       <motion.h1
