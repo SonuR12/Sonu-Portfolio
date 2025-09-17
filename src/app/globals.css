@@ -235,20 +235,19 @@ html {
     filter: blur(10px) !important;
   }
   
-  /* Disable background animations on mobile */
-  .animate-pulse {
-    animation: none !important;
+  /* Optimized pulse for mobile */
+  #home .animate-pulse {
+    animation: mobile-pulse 3s ease-in-out infinite !important;
+    will-change: opacity !important;
   }
-  
-  /* Optimize background gradients */
-  .bg-gradient-to-br,
-  .bg-gradient-to-tr {
-    background-attachment: scroll !important;
-    will-change: auto !important;
+}
+
+/* Mobile-optimized pulse animation */
+@keyframes mobile-pulse {
+  0%, 100% {
+    opacity: 0.3;
   }
-  
-  /* Simplify background grid */
-  .bg-\[linear-gradient\(to_right\,\#8b5cf6_1px\,transparent_1px\)\,linear-gradient\(to_bottom\,\#8b5cf6_1px\,transparent_1px\)\] {
-    display: none !important;
+  50% {
+    opacity: 0.6;
   }
 }

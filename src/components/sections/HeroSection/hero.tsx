@@ -224,7 +224,7 @@ export default function HeroSection() {
           >
             <div className="relative w-full h-full mx-auto">
               {/* Decorative Background */}
-              <div className={`absolute inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 ${isMobile ? '' : 'animate-pulse'}`} />
+              <div className={`absolute top-6 left-28 md:-left-8 md:top-0 h-82 w-70 sm:hidden md:inline md:h-full md:w-full inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 ${isMobile ? '' : 'animate-pulse'}`} />
 
               <div className="relative w-[500px] h-[330px] sm:h-[500px] mx-auto">
                 {/* Main Center Image (picture1) → hidden on small screens */}
