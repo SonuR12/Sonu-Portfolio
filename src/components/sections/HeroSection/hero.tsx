@@ -138,9 +138,10 @@ export default function HeroSection() {
               {/* Dynamic Roles */}
               <motion.p
                 key={currentRole}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4 }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
                 className="text-xl font-medium text-primary dark:text-violet-400 flex items-center gap-2"
               >
                 {roles[currentRole]}
