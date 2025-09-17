@@ -88,7 +88,7 @@ const Navbar = () => {
         >
           <nav
             ref={navRef}
-            className="w-fit mx-auto backdrop-blur-lg bg-white/10 dark:bg-black/20 shadow-lg rounded-xl sm:rounded-full border border-white/20 dark:border-white/5 py-1 px-1 sm:px-1 sm:py-0 flex justify-between items-center"
+            className="w-fit mx-auto backdrop-blur-lg bg-white/10 dark:bg-black/20 shadow-lg rounded-xl sm:rounded-full border border-white/20 dark:border-white/5 py-1 px-1 sm:px-2 sm:py-1 flex justify-between items-center"
           >
             {/* Desktop Navigation */}
             <div className="hidden sm:flex justify-center items-center gap-2 bg-transparent">
