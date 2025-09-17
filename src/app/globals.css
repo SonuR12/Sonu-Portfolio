@@ -219,3 +219,36 @@ html {
     25% 95%, 0% 50%
   );
 }
+
+/* Mobile optimizations for hero section */
+@media (max-width: 768px) {
+  #home * {
+    animation: none !important;
+    transition: opacity 0.3s ease !important;
+  }
+  
+  #home [data-framer-motion] {
+    transform: none !important;
+  }
+  
+  #home .blur-3xl {
+    filter: blur(10px) !important;
+  }
+  
+  /* Disable background animations on mobile */
+  .animate-pulse {
+    animation: none !important;
+  }
+  
+  /* Optimize background gradients */
+  .bg-gradient-to-br,
+  .bg-gradient-to-tr {
+    background-attachment: scroll !important;
+    will-change: auto !important;
+  }
+  
+  /* Simplify background grid */
+  .bg-\[linear-gradient\(to_right\,\#8b5cf6_1px\,transparent_1px\)\,linear-gradient\(to_bottom\,\#8b5cf6_1px\,transparent_1px\)\] {
+    display: none !important;
+  }
+}

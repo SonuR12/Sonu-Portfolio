@@ -36,11 +36,10 @@ export default function RootLayout({
               <div className="absolute inset-0 bg-gradient-to-br from-white via-violet-50/30 to-neutral-50/50 dark:from-neutral-950 dark:via-violet-950/20 dark:to-neutral-900/80" />
               {/* Grid overlay */}
               <div className="absolute inset-0 opacity-20 dark:opacity-10 bg-gradient-to-b from-violet-400 var-violet-400 to-violet-400" />
-              {/* <div className="absolute inset-0 opacity-20 dark:opacity-10 bg-[linear-gradient(to_right,#8b5cf6_1px,transparent_1px),linear-gradient(to_bottom,#8b5cf6_1px,transparent_1px)] bg-[size:6rem_6rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]" /> */}
-              {/* Floating pulse elements */}
-              <div className="absolute top-20 left-10 w-72 h-72 bg-violet-400/10 dark:bg-violet-400/5 rounded-full blur-3xl animate-pulse" />
+              {/* Floating pulse elements - hidden on mobile */}
+              <div className="absolute top-20 left-10 w-72 h-72 bg-violet-400/10 dark:bg-violet-400/5 rounded-full blur-3xl animate-pulse hidden md:block" />
               <div
-                className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 dark:bg-purple-400/5 rounded-full blur-3xl animate-pulse"
+                className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 dark:bg-purple-400/5 rounded-full blur-3xl animate-pulse hidden md:block"
                 style={{ animationDelay: "2s" }}
               />
             </div>
