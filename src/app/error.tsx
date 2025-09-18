@@ -25,7 +25,7 @@ export default function Error({
             Something went wrong
           </h2>
           <p className="text-neutral-600 dark:text-neutral-400 max-w-md">
-            We encountered an unexpected error. Don't worry, it's not your fault.
+            We encountered an unexpected error. Don&apos;t worry, it&apos;s not your fault.
           </p>
         </div>
         
