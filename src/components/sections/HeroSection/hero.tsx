@@ -6,8 +6,8 @@ import Image from "next/image";
 import { HiArrowRight } from "react-icons/hi2";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { useEffect, useState } from "react";
-import { MovingBorderButton } from "@/components/ui/moving-border";
 import Link from "next/link";
+import { MovingBorderButton } from "@/components/ui/moving-border";
 
 export default function HeroSection() {
   const roles = [
@@ -19,10 +19,10 @@ export default function HeroSection() {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   useEffect(() => {
@@ -47,20 +47,28 @@ export default function HeroSection() {
       {/* Floating geometric shapes - different animations for mobile/desktop */}
       <motion.div
         animate={isMobile ? {} : { y: [0, -20, 0], rotate: [0, 180, 360] }}
-        transition={isMobile ? {} : {
-          duration: 20,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "linear",
-        }}
+        transition={
+          isMobile
+            ? {}
+            : {
+                duration: 20,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "linear",
+              }
+        }
         className="absolute top-20 left-10 w-32 h-32 border-2 border-violet-300/30 dark:border-violet-600/30 rounded-full hidden md:block"
       />
       <motion.div
         animate={isMobile ? {} : { y: [0, 30, 0], rotate: [0, -180, -360] }}
-        transition={isMobile ? {} : {
-          duration: 25,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "linear",
-        }}
+        transition={
+          isMobile
+            ? {}
+            : {
+                duration: 25,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "linear",
+              }
+        }
         className="absolute bottom-32 left-1/2 top-1/2 w-0 h-0 hidden md:block"
         style={{
           borderLeft: "40px solid transparent",
@@ -70,11 +78,15 @@ export default function HeroSection() {
       />
       <motion.div
         animate={isMobile ? {} : { y: [0, -15, 0], x: [0, 10, 0] }}
-        transition={isMobile ? {} : {
-          duration: 15,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "easeInOut",
-        }}
+        transition={
+          isMobile
+            ? {}
+            : {
+                duration: 15,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+              }
+        }
         className="absolute bottom-1/8 left-1/3 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 blur-sm hidden md:block"
         style={{
           transform: "rotate(45deg)",
@@ -83,27 +95,35 @@ export default function HeroSection() {
       />
       <motion.div
         animate={isMobile ? {} : { y: [0, 30, 0], rotate: [0, -180, -360] }}
-        transition={isMobile ? {} : {
-          duration: 25,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "linear",
-        }}
+        transition={
+          isMobile
+            ? {}
+            : {
+                duration: 25,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "linear",
+              }
+        }
         className="absolute bottom-32 right-16 w-24 h-24 border-2 border-purple-300/30 dark:border-purple-600/30 rounded-lg rotate-45 hidden md:block"
       />
       <motion.div
         animate={isMobile ? {} : { y: [0, -15, 0], x: [0, 10, 0] }}
-        transition={isMobile ? {} : {
-          duration: 15,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "easeInOut",
-        }}
+        transition={
+          isMobile
+            ? {}
+            : {
+                duration: 15,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+              }
+        }
         className="absolute top-1/3 right-1/4 w-16 h-16 bg-gradient-to-br from-violet-400/20 to-purple-400/20 rounded-full blur-sm hidden md:block"
       />
 
       {/* Radial gradient overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.15),transparent)] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.3),transparent)]" />
 
-      <div className="relative z-10 container mx-auto px-6 mt-10 h-full flex items-center">
+      <div className="relative z-10 container mx-auto px-6 mt-8 sm:mt-10 h-full flex items-center">
         <div className="flex justify-between items-center gap-10 sm:gap-0 xl:gap-10 flex-col-reverse xl:flex-row w-full">
           {/* Left text */}
           <motion.div
@@ -116,7 +136,10 @@ export default function HeroSection() {
             <motion.div
               initial={{ opacity: 0, x: isMobile ? 0 : -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: isMobile ? 0.1 : 0.2, duration: isMobile ? 0.4 : 0.8 }}
+              transition={{
+                delay: isMobile ? 0.1 : 0.2,
+                duration: isMobile ? 0.4 : 0.8,
+              }}
               className="flex items-center gap-2"
             >
               <span className="flex items-center gap-2 px-3 py-1 text-sm bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-400 rounded-full border border-violet-200 dark:border-violet-800">
@@ -175,14 +198,20 @@ export default function HeroSection() {
                   rel="noopener noreferrer"
                   className="cursor-pointer"
                 >
-                  <MovingBorderButton
-                    borderRadius="2rem"
-                    className="cursor-pointer hover:text-violet-900 bg-white/80 font-semibold dark:bg-slate-900/60 text-primary dark:text-white border-neutral-200 dark:border-slate-800"
-                    borderClassName="bg-[radial-gradient(#8b5cf6_40%,transparent_60%)]"
-                    containerClassName="h-12 w-40"
-                  >
-                    Download CV
-                  </MovingBorderButton>
+                  {!isMobile ? (
+                    <MovingBorderButton
+                      borderRadius="2rem"
+                      className="cursor-pointer hover:text-violet-900 bg-white/80 font-semibold dark:bg-slate-900/60 hover:dark:text-violet-400 text-primary dark:text-white border-neutral-200 dark:border-slate-800 transition-colors duration-200"
+                      borderClassName="bg-[radial-gradient(#8b5cf6_40%,transparent_60%)]"
+                      containerClassName="h-12 w-40"
+                    >
+                      Download CV
+                    </MovingBorderButton>
+                  ) : (
+                    <Button className="px-6 py-3 w-40 h-12 rounded-[2rem] text-sm font-semibold bg-transparent dark:bg-slate-900/20 hover:dark:text-violet-400 text-primary dark:text-white border border-neutral-200 dark:border-slate-800 hover:text-violet-700 transition-colors duration-300">
+                      Download CV
+                    </Button>
+                  )}
                 </Link>
               </div>
 
@@ -220,12 +249,19 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, scale: isMobile ? 0.98 : 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: isMobile ? 0.5 : 0.8, delay: isMobile ? 0.1 : 0.2 }}
+            transition={{
+              duration: isMobile ? 0.5 : 0.8,
+              delay: isMobile ? 0.1 : 0.2,
+            }}
             className="relative flex-1 max-w-lg sm:ml-12 xl:mr-0 sm:mt-10 xl:mt-0"
           >
             <div className="relative w-full h-full mx-auto">
               {/* Decorative Background */}
-              <div className={`absolute top-6 left-28 md:-left-8 md:top-0 h-82 w-70 sm:hidden md:inline md:h-full md:w-full inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 ${isMobile ? '' : 'animate-pulse'}`} />
+              <div
+                className={`absolute top-6 left-28 md:-left-8 md:top-0 h-82 w-70 sm:hidden md:inline md:h-full md:w-full inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 ${
+                  isMobile ? "" : "animate-pulse"
+                }`}
+              />
 
               <div className="relative w-[500px] h-[330px] sm:h-[500px] mx-auto">
                 {/* Main Center Image (picture1) → hidden on small screens */}
@@ -246,10 +282,15 @@ export default function HeroSection() {
 
                 {/* Left Side Image (picture2) → always visible, centered on mobile */}
                 <motion.div
-                  initial={{ opacity: 0, x: isMobile ? 0 : -50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: isMobile ? 0.2 : 0.6, duration: isMobile ? 0.4 : 0.6 }}
-                  className="absolute w-1/2 sm:w-40 aspect-[4/5] top-8 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:-left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-0 sm:rotate-[-8deg] sm:hover:rotate-[-4deg] sm:transition-transform sm:duration-300"
+                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 120,
+                    damping: 18,
+                    delay: isMobile ? 0.1 : 0.6,
+                  }}
+                  className="absolute w-1/2 sm:w-40 aspect-[4/5] top-8 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:-left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-0 sm:rotate-[-8deg] will-change-transform"
                 >
                   <Image
                     src="/Images/profile_picture2.png"
