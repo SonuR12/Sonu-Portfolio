@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import emailjs from "emailjs-com";
 import { useRef, useState } from "react";
 import { toast, Toaster } from "sonner";
+import Image from "next/image";
 
 export default function Contact() {
   const form = useRef<HTMLFormElement>(null);
@@ -114,8 +115,14 @@ export default function Contact() {
                   border border-gray-200 dark:border-neutral-700 transition-all 
                   hover:shadow-lg hover:border-[#EA4335] dark:hover:border-[#EA4335]"
                 >
-                  <span className="p-2 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#EA4335]">
-                    <FiMail className="w-5 h-5" />
+                  <span className="p-2 w-9 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#EA4335]">
+                    {/* <FiMail className="w-5 h-5" /> */}
+                    <Image
+                                src="/svg/gmail.svg"
+                                alt="Bracket Icon"
+                                height={30}
+                                width={30}
+                              />
                   </span>
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
                     sonurai7011@gmail.com
@@ -153,7 +160,13 @@ export default function Contact() {
                   hover:shadow-lg hover:border-[#0A66C2] dark:hover:border-[#0A66C2]"
                 >
                   <span className="p-2 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#0A66C2]">
-                    <FiLinkedin className="w-5 h-5" />
+                    {/* <FiLinkedin className="w-5 h-5" /> */}
+                     <Image
+                                src="/svg/linkdin.svg"
+                                alt="Bracket Icon"
+                                height={30}
+                                width={30}
+                              />
                   </span>
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
                     Sonu Rai

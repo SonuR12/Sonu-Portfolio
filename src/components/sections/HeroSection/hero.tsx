@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { HiArrowRight } from "react-icons/hi2";
-import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FaGithub, FaWhatsapp } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MovingBorderButton } from "@/components/ui/moving-border";
@@ -231,7 +231,12 @@ export default function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <FaLinkedin className="w-6 h-6" />
+                  <Image
+                    src="/svg/linkdin.svg"
+                    alt="Bracket Icon"
+                    height={30}
+                    width={30}
+                  />
                 </a>
                 <a
                   href="tel:+91 9905757864"
@@ -240,6 +245,20 @@ export default function HeroSection() {
                   rel="noopener noreferrer"
                 >
                   <FaWhatsapp className="w-6 h-6" />
+                </a>
+
+                <a
+                  href="mailto:sonurai7011@gmail.com"
+                  className="p-1 w-9 text-[#25D366] hover:text-[#128C7E] transition"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    src="/svg/gmail.svg"
+                    alt="Bracket Icon"
+                    height={30}
+                    width={30}
+                  />
                 </a>
               </div>
             </div>
