@@ -264,23 +264,16 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right image stack */}
+         {/* Right image stack */}
           <motion.div
             initial={{ opacity: 0, scale: isMobile ? 0.98 : 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: isMobile ? 0.5 : 0.8,
-              delay: isMobile ? 0.1 : 0.2,
-            }}
+            transition={{ duration: isMobile ? 0.5 : 0.8, delay: isMobile ? 0.1 : 0.2 }}
             className="relative flex-1 max-w-lg sm:ml-12 xl:mr-0 sm:mt-10 xl:mt-0"
           >
             <div className="relative w-full h-full mx-auto">
               {/* Decorative Background */}
-              <div
-                className={`absolute top-6 left-28 md:-left-8 md:top-0 h-82 w-70 sm:hidden md:inline md:h-full md:w-full inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 ${
-                  isMobile ? "" : "animate-pulse"
-                }`}
-              />
+              <div className={`absolute top-6 left-28 md:-left-8 md:top-0 h-82 w-70 sm:hidden md:inline md:h-full md:w-full inset-0 rounded-3xl blur-3xl bg-gradient-to-tr from-violet-400/30 via-purple-400/30 to-fuchsia-400/30 scale-110 ${isMobile ? '' : 'animate-pulse'}`} />
 
               <div className="relative w-[500px] h-[330px] sm:h-[500px] mx-auto">
                 {/* Main Center Image (picture1) → hidden on small screens */}
@@ -300,7 +293,7 @@ export default function HeroSection() {
                 </motion.div>
 
                 {/* Left Side Image (picture2) → always visible, centered on mobile */}
-                <motion.div
+                  <motion.div
                   initial={{ opacity: 0, y: 20, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{
@@ -309,7 +302,23 @@ export default function HeroSection() {
                     damping: 18,
                     delay: isMobile ? 0.1 : 0.6,
                   }}
-                  className="absolute w-1/2 sm:w-40 aspect-[4/5] top-8 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:-left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-0 sm:rotate-[-8deg] will-change-transform"
+                  className="absolute sm:hidden w-1/2 aspect-[4/5] top-8 left-1/2 -translate-x-1/2 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-0 will-change-transform"
+                >
+                  <Image
+                    src="/Images/profile_picture2.png"
+                    alt="Portfolio Side 1"
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/30 to-transparent" />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: isMobile ? 0 : -50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: isMobile ? 0.2 : 0.6, duration: isMobile ? 0.4 : 0.6 }}
+                  className="absolute hidden sm:block w-40 aspect-[4/5] top-8 translate-x-0 -left-10 z-20 rounded-2xl overflow-hidden shadow-xl border-3 border-violet-200 dark:border-violet-700 rotate-[-8deg] hover:rotate-[-4deg] transition-transform duration-300"
                 >
                   <Image
                     src="/Images/profile_picture2.png"
