@@ -101,7 +101,7 @@ const Navbar = () => {
                     className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "bg-primary text-white"
-                        : "text-neutral-600 dark:text-neutral-300 hover:text-primary dark:hover:text-primary hover:bg-white/50 dark:hover:bg-white/10"
+                        : "text-neutral-600 dark:text-neutral-200 hover:text-primary dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/10"
                     }`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
