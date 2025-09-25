@@ -73,14 +73,14 @@ export default function Contact() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="px-3 py-1 text-sm text-primary dark:text-primary bg-violet-100 dark:bg-violet-900/30 rounded-full inline-block"
             >
-              👋 Let's Connect
+              👋 Let&apos;s Connect
             </motion.span>
             <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text">
-              Say Hello & Let's Work Together
+              Say Hello & Let&apos;s Work Together
             </h2>
 
             <p className="text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto text-lg">
-              Have a project in mind? I'm always open to discussing new
+              Have a project in mind? I&apos;m always open to discussing new
               opportunities and ideas.
             </p>
           </div>
