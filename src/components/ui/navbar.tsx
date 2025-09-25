@@ -84,7 +84,7 @@ const Navbar = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -100, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-4 sm:left-1/2 sm:-translate-x-1/2 -right-2 z-50 w-fit sm:w-full px-4 sm:px-0"
+          className="fixed top-4 sm:left-1/2 sm:-translate-x-1/2 -right-2 sm:right-0 z-50 w-fit sm:w-full px-4 sm:px-0"
         >
           <nav
             ref={navRef}
