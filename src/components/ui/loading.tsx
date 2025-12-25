@@ -45,7 +45,7 @@ export default function Loading(){
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="text-5xl sm:text-6xl font-bold text-violet-700 dark:text-white drop-shadow-lg relative z-10"
+              className="text-3xl sm:text-4xl md:text-6xl font-bold text-violet-700 dark:text-white drop-shadow-lg relative z-10"
             >
               Sonu Rai ⚡
             </motion.h1>
@@ -55,7 +55,7 @@ export default function Loading(){
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.3 }}
-              className="mt-3 text-lg sm:text-xl text-neutral-700 dark:text-neutral-200 text-center max-w-md relative z-10"
+              className="mt-3 text-md sm:text-xl text-neutral-700 dark:text-neutral-200 text-center max-w-md relative z-10"
             >
               Full-Stack Developer | Crafting Seamless Digital Experiences 🚀
             </motion.p>
