@@ -53,7 +53,7 @@ export default function Project() {
   useEffect(() => {
     async function loadRepos() {
       try {
-        const data = await fetchRepositories("SonuR12")
+        const data = await fetchRepositories(process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username")
         setTotalRepoCount(data.length)
         setRepos(data)
       } catch (err) {

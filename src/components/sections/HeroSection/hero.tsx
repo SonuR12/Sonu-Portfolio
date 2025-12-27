@@ -193,7 +193,7 @@ export default function HeroSection() {
                 </Button>
 
                 <Link
-                  href="https://drive.google.com/file/d/1aDdbXHmBXOrwTbJYAORPTzXquQ3MH1sm/view?usp=sharing"
+                  href={process.env.NEXT_PUBLIC_RESUME_URL || "drive_link_to_your_CV"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cursor-pointer"
@@ -226,7 +226,7 @@ export default function HeroSection() {
                   <FaGithub className="w-6 h-6" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/sonu-rai-r12/"
+                  href={process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/sonu-rai-r12/"}
                   className="p-2 text-[#0A66C2] hover:text-[#004182] transition"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -239,7 +239,7 @@ export default function HeroSection() {
                   />
                 </a>
                 <a
-                  href="tel:+91 9905757864"
+                  href={`tel:${process.env.NEXT_PUBLIC_PHONE || "+91 9905757864"}`}
                   className="p-2 text-[#25D366] hover:text-[#128C7E] transition"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -248,7 +248,7 @@ export default function HeroSection() {
                 </a>
 
                 <a
-                  href="mailto:sonurai7011@gmail.com"
+                  href={`mailto:${process.env.NEXT_PUBLIC_EMAIL || "sonurai7011@gmail.com"}`}
                   className="p-1 w-9 text-[#25D366] hover:text-[#128C7E] transition"
                   target="_blank"
                   rel="noopener noreferrer"

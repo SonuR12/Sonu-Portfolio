@@ -23,10 +23,10 @@ export default function Contact() {
       setLoading(true);
       
       const result = await emailjs.sendForm(
-        "service_lyp7egs",
-        "template_uvltizo",
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "emailjs_service_id",
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "emailjs_template_id",
         form.current,
-        "m4pUhpIErQ8mMId_Z"
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "emailjs_public_key"
       );
 
       if (result.status === 200) {
@@ -107,7 +107,7 @@ export default function Contact() {
               <div className="space-y-4">
                 {/* Email */}
                 <motion.a
-                  href="mailto:sonurai7011@gmail.com"
+                  href={`mailto:${process.env.NEXT_PUBLIC_EMAIL || "gmail_id"}`}
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
@@ -125,13 +125,13 @@ export default function Contact() {
                               />
                   </span>
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
-                    sonurai7011@gmail.com
+                    {process.env.NEXT_PUBLIC_EMAIL || "gmail_id"}
                   </span>
                 </motion.a>
 
                 {/* WhatsApp */}
                 <motion.a
-                  href="tel:+919905757864"
+                  href={`tel:${process.env.NEXT_PUBLIC_PHONE || "phone_number"}`}
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 }}
@@ -143,13 +143,13 @@ export default function Contact() {
                     <FaWhatsapp className="w-5 h-5" />
                   </span>
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
-                    +91 9905757864
+                    {process.env.NEXT_PUBLIC_PHONE || "phone_number"}
                   </span>
                 </motion.a>
 
                 {/* LinkedIn */}
                 <motion.a
-                  href="https://www.linkedin.com/in/sonu-rai-r12/"
+                  href={process.env.NEXT_PUBLIC_LINKEDIN_URL || "linkdin_url"}
                   target="_blank"
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 10 }}
@@ -175,7 +175,7 @@ export default function Contact() {
 
                 {/* GitHub */}
                 <motion.a
-                  href="https://github.com/SonuR12"
+                  href={`https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username"}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 10 }}
@@ -189,7 +189,7 @@ export default function Contact() {
                     <FiGithub className="w-5 h-5" />
                   </span>
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
-                    SonuR12
+                    {process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username"}
                   </span>
                 </motion.a>
               </div>
