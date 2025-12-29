@@ -4,7 +4,6 @@ import { useEffect, useId, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { GoArrowLeft, GoArrowRight } from "react-icons/go"
 import {
   type Repository,
   type Contributor,
@@ -14,6 +13,7 @@ import {
 } from "@/lib/github"
 import ProjectModal from "./ProjectModal"
 import ProjectSkeleton from "./SkeletonGrid"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 // Floating geometric objects
 const floatingObjects = [
@@ -174,7 +174,7 @@ export default function Project() {
       />
 
       {/* Projects Grid */}
-      <div className="relative w-full z-10">
+      <div className="relative h-full w-full z-10">
         <AnimatePresence mode="wait">
           <motion.div
             key={page}
@@ -298,25 +298,25 @@ export default function Project() {
           </div>
           {totalPages > 1 && (
             <div className="flex gap-2 items-center">
+              <span className="mx-2 text-sm text-neutral-500 dark:text-neutral-400">
+                Page {page + 1} of {totalPages}
+              </span>
               {page > 0 && (
                 <Button
                   className="p-2 rounded-full cursor-pointer border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-violet-950/50 hover:bg-neutral-100 dark:hover:bg-violet-900/50 text-neutral-700 dark:text-neutral-300 transition"
                   onClick={handlePrev}
                   aria-label="Previous Page"
                 >
-                  <GoArrowLeft size={22} />
+                  <ChevronLeft size={22} />
                 </Button>
               )}
-              <span className="mx-2 text-sm text-neutral-500 dark:text-neutral-400">
-                Page {page + 1} of {totalPages}
-              </span>
               {page < totalPages - 1 && (
                 <Button
                   className="p-2 rounded-full cursor-pointer border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-violet-950/50 hover:bg-neutral-100 dark:hover:bg-violet-900/50 text-neutral-700 dark:text-neutral-300 transition"
                   onClick={handleNext}
                   aria-label="Next Page"
                 >
-                  <GoArrowRight size={22} />
+                  <ChevronRight size={22} />
                 </Button>
               )}
             </div>
