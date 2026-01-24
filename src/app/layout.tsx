@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   publisher: "Sonu Rai",
   metadataBase: new URL("https://sonurai.vercel.app/"),
   alternates: {
-    canonical: "/",
+    canonical: "https://sonurai.vercel.app",
   },
   openGraph: {
     title: "Sonu Rai - Full Stack Developer Portfolio",
