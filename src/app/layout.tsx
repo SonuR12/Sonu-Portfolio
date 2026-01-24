@@ -68,7 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="google-site-verification" content="xVPvfVnEJ0BB0VkgOJoeIfncc7H1Tus9oQi9j-Za1ig" />
+        <meta name="google-site-verification" content="google-site-verification=YWUihp-Z5n1kRh5UOL7dmMJ4dwt94oWCjwI5xDE1X0U" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-500`}
