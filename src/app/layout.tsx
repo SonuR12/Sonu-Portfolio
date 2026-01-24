@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   authors: [{ name: "Sonu Rai" }],
   creator: "Sonu Rai",
   publisher: "Sonu Rai",
-  metadataBase: new URL("https://portfolio-sonu-rai.vercel.app"),
+  metadataBase: new URL("https://sonurai.vercel.app/"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Sonu Rai - Full Stack Developer Portfolio",
     description: "Full Stack Developer specializing in Next.js, React, and modern web technologies. View my projects, skills, and professional experience.",
-    url: "https://portfolio-sonu-rai.vercel.app",
+    url: "https://sonurai.vercel.app/",
     siteName: "Sonu Rai Portfolio",
     images: [
       {

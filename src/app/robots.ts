@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://portfolio-sonu-rai.vercel.app/sitemap.xml',
+    sitemap: 'https://sonurai.vercel.app/sitemap.xml',
   }
 }

@@ -5,7 +5,7 @@ This portfolio is designed to be fast, responsive, and elegant, giving visitors 
 
 ---
 
-🌍 **Live Demo:** [https://portfolio-sonu-rai.vercel.app](https://portfolio-sonu-rai.vercel.app)
+🌍 **Live Demo:** [https://sonurai.vercel.app/](https://sonurai.vercel.app/)
 
 
 ---
