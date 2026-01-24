@@ -43,14 +43,11 @@ Portfolio/
 │   ├── app/                 # App Router (Next.js 13+)
 │   │   ├── layout.tsx       # Root layout
 │   │   ├── page.tsx         # Home page (Hero + About)
-│   │   ├── about/           # About section/page
-│   │   │   └── page.tsx
-│   │   ├── skills/          # Skills section/page
-│   │   │   └── page.tsx
-│   │   ├── projects/        # Projects section/page
-│   │   │   └── page.tsx
-│   │   └── contact/         # Contact section/page
-│   │       └── page.tsx
+│   │   ├── error.tsx        # Error page   
+│   │   ├── not-found.tsx    # Not found page
+│   │   ├── robots.ts        # robots.ts
+│   │   └── sitemap.ts       # sitemap.ts
+│   │      
 │   │
 │   ├── components/          # Reusable UI components
 │   │   ├── ui/              # shadcn/ui components
