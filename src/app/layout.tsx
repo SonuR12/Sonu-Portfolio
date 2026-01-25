@@ -15,20 +15,23 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Sonu Rai - Full Stack Developer Portfolio",
+  title: "Sonu Rai | Portfolio",
   description: "Full Stack Developer specializing in Next.js, React, and modern web technologies. View my projects, skills, and professional experience.",
   keywords: ["Sonu Rai", "Full Stack Developer", "Next.js", "React", "Portfolio", "Web Developer"],
   authors: [{ name: "Sonu Rai" }],
   creator: "Sonu Rai",
   publisher: "Sonu Rai",
-  metadataBase: new URL("https://sonurai.vercel.app/"),
+  metadataBase: new URL("https://sonurai.vercel.app"),
   alternates: {
-    canonical: "https://sonurai.vercel.app",
+    canonical: "/",
+  },
+  icons: {
+    icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Sonu Rai - Full Stack Developer Portfolio",
+    title: "Sonu Rai | Portfolio",
     description: "Full Stack Developer specializing in Next.js, React, and modern web technologies. View my projects, skills, and professional experience.",
-    url: "https://sonurai.vercel.app/",
+    url: "https://sonurai.vercel.app",
     siteName: "Sonu Rai Portfolio",
     images: [
       {
@@ -43,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sonu Rai - Full Stack Developer Portfolio",
+    title: "Sonu Rai | Portfolio",
     description: "Full Stack Developer specializing in Next.js, React, and modern web technologies.",
     images: ["/Images/pic1.png"],
   },
@@ -68,7 +71,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="google-site-verification" content="google-site-verification=YWUihp-Z5n1kRh5UOL7dmMJ4dwt94oWCjwI5xDE1X0U" />
+        <meta name="google-site-verification" content={process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-500`}
