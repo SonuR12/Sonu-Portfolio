@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { FiGithub } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
+// import { FaWhatsapp } from "react-icons/fa";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -130,7 +130,7 @@ export default function Contact() {
                 </motion.a>
 
                 {/* WhatsApp */}
-                <motion.a
+                {/* <motion.a
                   href={`tel:${process.env.NEXT_PUBLIC_PHONE || "phone_number"}`}
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -145,7 +145,7 @@ export default function Contact() {
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
                     {process.env.NEXT_PUBLIC_PHONE || "phone_number"}
                   </span>
-                </motion.a>
+                </motion.a> */}
 
                 {/* LinkedIn */}
                 <motion.a

@@ -238,14 +238,14 @@ export default function HeroSection() {
                     width={30}
                   />
                 </a>
-                <a
+                {/* <a
                   href={`tel:${process.env.NEXT_PUBLIC_PHONE || "+91 9905757864"}`}
                   className="p-2 text-[#25D366] hover:text-[#128C7E] transition"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <FaWhatsapp className="w-6 h-6" />
-                </a>
+                </a> */}
 
                 <a
                   href={`mailto:${process.env.NEXT_PUBLIC_EMAIL || "sonurai7011@gmail.com"}`}
