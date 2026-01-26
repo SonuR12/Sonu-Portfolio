@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Sonu Rai | Portfolio",
   description: "Full Stack Developer specializing in Next.js, React, and modern web technologies. View my projects, skills, and professional experience.",
+  applicationName: "Sonu Rai",
   keywords: ["Sonu Rai", "Full Stack Developer", "Next.js", "React", "Portfolio", "Web Developer"],
   authors: [{ name: "Sonu Rai" }],
   creator: "Sonu Rai",
@@ -71,8 +72,25 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sonu Rai",
+    "jobTitle": "Full Stack Developer",
+    "url": "https://sonurai.vercel.app",
+    "sameAs": [
+      "https://github.com/SonuR12"
+    ]
+  };
+
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-500`}
       >
