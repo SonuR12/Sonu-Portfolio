@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "Sonu Rai | Portfolio",
     description: "Full Stack Developer specializing in Next.js, React, and modern web technologies. View my projects, skills, and professional experience.",
     url: "https://sonurai.vercel.app",
-    siteName: "Sonu Rai Portfolio",
+    siteName: "Sonu Rai",
     images: [
       {
         url: "/Images/pic1.png",
@@ -72,16 +72,28 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sonu Rai",
-    "jobTitle": "Full Stack Developer",
-    "url": "https://sonurai.vercel.app",
-    "sameAs": [
-      "https://github.com/SonuR12"
-    ]
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sonu Rai",
+      "url": "https://sonurai.vercel.app",
+      "jobTitle": "Full Stack Developer",
+      "sameAs": [
+        "https://github.com/SonuR12"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Sonu Rai",
+      "url": "https://sonurai.vercel.app",
+      "publisher": {
+        "@type": "Person",
+        "name": "Sonu Rai"
+      }
+    }
+  ];
 
   return (
     <html lang="en" suppressHydrationWarning>
