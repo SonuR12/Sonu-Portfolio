@@ -15,10 +15,15 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Sonu Rai | Portfolio",
-  description: "Full Stack Developer specializing in Next.js, React, and modern web technologies. View my projects, skills, and professional experience.",
-  applicationName: "Sonu Rai",
-  keywords: ["Sonu Rai", "Full Stack Developer", "Next.js", "React", "Portfolio", "Web Developer"],
+  title: "Sonu Rai | Full Stack Developer Portfolio",
+  description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies. Explore Sonu's projects, skills, and professional experience.",
+  applicationName: "Sonu Rai Portfolio",
+  keywords: [
+    "Sonu", "Sonu Rai", "Sonu Portfolio", "Sonu Developer", "Sonu Full Stack",
+    "Full Stack Developer", "Next.js Developer", "React Developer", "Web Developer",
+    "JavaScript Developer", "TypeScript Developer", "Frontend Developer", "Backend Developer",
+    "Portfolio", "Web Development", "Software Engineer", "Programmer"
+  ],
   authors: [{ name: "Sonu Rai" }],
   creator: "Sonu Rai",
   publisher: "Sonu Rai",
@@ -33,10 +38,10 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
   openGraph: {
-    title: "Sonu Rai | Portfolio",
-    description: "Full Stack Developer specializing in Next.js, React, and modern web technologies. View my projects, skills, and professional experience.",
+    title: "Sonu Rai | Full Stack Developer Portfolio",
+    description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies. Explore Sonu's projects and professional experience.",
     url: "https://sonurai.vercel.app",
-    siteName: "Sonu Rai",
+    siteName: "Sonu Rai Portfolio",
     images: [
       {
         url: "/Images/pic1.png",
@@ -50,8 +55,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sonu Rai | Portfolio",
-    description: "Full Stack Developer specializing in Next.js, React, and modern web technologies.",
+    title: "Sonu Rai | Full Stack Developer Portfolio",
+    description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies.",
     images: ["/Images/pic1.png"],
   },
   robots: {
@@ -77,8 +82,10 @@ export default function RootLayout({
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Sonu Rai",
+      "alternateName": "Sonu",
       "url": "https://sonurai.vercel.app",
       "jobTitle": "Full Stack Developer",
+      "description": "Sonu Rai is a Full Stack Developer specializing in Next.js, React, and modern web technologies",
       "sameAs": [
         "https://github.com/SonuR12"
       ]
@@ -86,8 +93,10 @@ export default function RootLayout({
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Sonu Rai",
+      "name": "Sonu Rai Portfolio",
+      "alternateName": "Sonu Portfolio",
       "url": "https://sonurai.vercel.app",
+      "description": "Portfolio website of Sonu Rai, Full Stack Developer",
       "publisher": {
         "@type": "Person",
         "name": "Sonu Rai"
