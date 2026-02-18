@@ -201,15 +201,17 @@ export default function ProjectModal({
 
               {/* Action Buttons */}
               <div className="flex gap-4 mt-4">
-                <Button asChild variant="outline">
-                  <a
-                    href={active.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View on GitHub
-                  </a>
-                </Button>
+                {active.id !== 0 && (
+                  <Button asChild variant="outline">
+                    <a
+                      href={active.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View on GitHub
+                    </a>
+                  </Button>
+                )}
                 {active.homepage && (
                   <Button asChild>
                     <a

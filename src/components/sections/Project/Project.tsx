@@ -26,7 +26,27 @@ const floatingObjects = [
   { type: "square", size: 28, top: "40%", left: "90%", color: "bg-yellow-400/25", duration: 7, delay: 2 },
 ]
 
+// Custom projects (non-GitHub)
+type CustomProject = Repository & { customImage?: string }
 
+const customProjects: CustomProject[] = [
+  {
+    id: 0,
+    name: "IPU Result Portal",
+    description: "Access your GGSIPU examination results securely and instantly. Check your academic performance with just your credentials.",
+    html_url: "https://ipuresult.vercel.app",
+    homepage: "https://ipuresult.vercel.app",
+    language: "Next.js",
+    created_at: "2026-01-22",
+    updated_at: "2026-02-17",
+    size: 696,
+    customImage: "/Images/ipuresult.png",
+    owner: {
+      login: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12",
+      avatar_url: `https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12"}.png`
+    }
+  }
+]
 
 export default function Project() {
   const [repos, setRepos] = useState<Repository[]>([])
@@ -34,7 +54,8 @@ export default function Project() {
   const [active, setActive] = useState<Repository | null>(null)
   const [page, setPage] = useState(0)
   const [direction, setDirection] = useState<"left" | "right" | null>(null)
-  const [totalRepoCount, setTotalRepoCount] = useState<number>(0)
+  // const [totalRepoCount, setTotalRepoCount] = useState<number>(0)
+  const [githubRepoCount, setGithubRepoCount] = useState<number>(0)
   const [readme, setReadme] = useState<string | null>(null)
   const [contributors, setContributors] = useState<Contributor[]>([])
   const [repoDetails, setRepoDetails] = useState<{ [key: string]: RepoDetails }>({})
@@ -54,10 +75,15 @@ export default function Project() {
     async function loadRepos() {
       try {
         const data = await fetchRepositories(process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username")
-        setTotalRepoCount(data.length)
-        setRepos(data)
+        const allProjects = [...customProjects, ...data]
+        console.log("All projects:", allProjects.length, allProjects)
+        setGithubRepoCount(data.length)
+        // setTotalRepoCount(allProjects.length)
+        setRepos(allProjects)
       } catch (err) {
         console.error("Error loading repos:", err)
+        setRepos(customProjects)
+        // setTotalRepoCount(customProjects.length)
       } finally {
         setLoading(false)
       }
@@ -72,12 +98,22 @@ export default function Project() {
   useEffect(() => {
     async function loadRepoDetails() {
       const details: { [key: string]: RepoDetails } = {}
+      
+      // Add custom project details
+      customProjects.forEach(project => {
+        details[project.id] = {
+          image: project.customImage || null,
+          fullDescription: project.description
+        }
+      })
+      
       await Promise.all(
-        repos.map(async (repo) => {
+        repos.filter(repo => !customProjects.find(cp => cp.id === repo.id)).map(async (repo) => {
           const repoDetail = await fetchRepoDetails(repo)
           details[repo.id] = repoDetail
         })
       )
+      console.log("Repo details:", details)
       setRepoDetails(details)
     }
     if (repos.length > 0) loadRepoDetails()
@@ -159,8 +195,8 @@ export default function Project() {
       </motion.h1>
 
        <div className="text-center text-sm text-neutral-600 dark:text-neutral-400 pb-5 sm:hidden">
-            Total GitHub Repositories:{" "}
-            <span className="font-semibold text-black dark:text-white">{totalRepoCount}</span>
+            Total GitHub Public Repositories:{" "}
+            <span className="font-semibold text-black dark:text-white">{githubRepoCount}</span>
           </div>
 
       {/* Modal */}
@@ -190,7 +226,11 @@ export default function Project() {
             transition={{ duration: 0.4 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {currentRepos.map((repo) => (
+            {currentRepos.map((repo) => {
+              const hasImage = repoDetails[repo.id]?.image
+              console.log(`Repo ${repo.name} (${repo.id}):`, hasImage ? "Has image" : "No image", repoDetails[repo.id]?.image)
+              
+              return (
               <motion.div
                 key={repo.id}
                 layoutId={`card-${repo.id}-${id}`}
@@ -284,17 +324,15 @@ export default function Project() {
                   </CardContent>
                 </Card>
               </motion.div>
-            ))}
+            )})}
           </motion.div>
-
-          {/* <div>Some Repos ar not display due to incomplete</div> */}
         </AnimatePresence>
 
         {/* Pagination */}
         <div className="flex items-center justify-center sm:justify-between mt-6 z-10 relative">
           <div className="text-center text-sm text-neutral-600 dark:text-neutral-400 hidden sm:inline">
-            Total GitHub Repositories:{" "}
-            <span className="font-semibold text-black dark:text-white">{totalRepoCount}</span>
+            Total GitHub Public Repositories:{" "}
+            <span className="font-semibold text-black dark:text-white">{githubRepoCount}</span>
           </div>
           {totalPages > 1 && (
             <div className="flex gap-2 items-center">
