@@ -77,40 +77,32 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sonu Rai",
-      "alternateName": "Sonu",
-      "url": "https://sonurai.vercel.app",
-      "jobTitle": "Full Stack Developer",
-      "description": "Sonu Rai is a Full Stack Developer specializing in Next.js, React, and modern web technologies",
-      "sameAs": [
-        "https://github.com/SonuR12"
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Sonu Rai Portfolio",
-      "alternateName": "Sonu Portfolio",
-      "url": "https://sonurai.vercel.app",
-      "description": "Portfolio website of Sonu Rai, Full Stack Developer",
-      "publisher": {
-        "@type": "Person",
-        "name": "Sonu Rai"
-      }
-    }
-  ];
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sonu Rai",
+    "alternateName": "Sonu",
+    "url": "https://sonurai.vercel.app",
+    "jobTitle": "Full Stack Developer",
+    "description": "Sonu Rai is a Full Stack Developer specializing in Next.js, React, and modern web technologies",
+    "sameAs": ["https://github.com/SonuR12"]
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Sonu Rai Portfolio",
+    "alternateName": "Sonu Portfolio",
+    "url": "https://sonurai.vercel.app",
+    "description": "Portfolio website of Sonu Rai, Full Stack Developer",
+    "publisher": { "@type": "Person", "name": "Sonu Rai" }
+  };
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-500`}

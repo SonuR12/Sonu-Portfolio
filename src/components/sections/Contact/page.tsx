@@ -1,8 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { FiGithub } from "react-icons/fi";
-// import { FaWhatsapp } from "react-icons/fa";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,7 +19,6 @@ export default function Contact() {
 
     try {
       setLoading(true);
-      
       const result = await emailjs.sendForm(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "emailjs_service_id",
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "emailjs_template_id",
@@ -31,19 +28,13 @@ export default function Contact() {
 
       if (result.status === 200) {
         toast.success("Message sent successfully!", {
-          style: {
-            color: '#22c55e',
-            background: '#fff'
-          }
+          style: { color: "#22c55e", background: "#fff" },
         });
         form.current.reset();
       }
-    } catch (error) {
-      toast.error("Failed to send, use email to send message" , {
-        style: {
-          color: '#ef4444',
-          background: '#fff'
-        }
+    } catch {
+      toast.error("Failed to send, use email to send message", {
+        style: { color: "#ef4444", background: "#fff" },
       });
     } finally {
       setLoading(false);
@@ -58,27 +49,16 @@ export default function Contact() {
       <div className="absolute right-0 top-40 -z-10 h-[300px] w-[300px] rounded-full bg-violet-500/90 dark:bg-violet-600/90 blur-[100px]" />
 
       <div className="container mx-auto relative">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto space-y-12"
-        >
+        <div className="max-w-4xl mx-auto space-y-12 animate-fade-up">
+
           {/* Heading */}
           <div className="text-center space-y-4">
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="px-3 py-1 text-sm text-primary dark:text-primary bg-violet-100 dark:bg-violet-900/30 rounded-full inline-block"
-            >
+            <span className="animate-fade-up-1 px-3 py-1 text-sm text-primary dark:text-primary bg-violet-100 dark:bg-violet-900/30 rounded-full inline-block">
               👋 Let&apos;s Connect
-            </motion.span>
+            </span>
             <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#6748ff] via-purple-600 to-[#6748ff] dark:from-[#6748ff] dark:via-purple-400 dark:to-fuchsia-400 text-transparent bg-clip-text">
               Say Hello & Let&apos;s Work Together
             </h2>
-
             <p className="text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto text-lg">
               Have a project in mind? I&apos;m always open to discussing new
               opportunities and ideas.
@@ -87,13 +67,7 @@ export default function Contact() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="space-y-8"
-            >
+            <div className="animate-fade-up-2 space-y-8">
               <div className="space-y-6">
                 <h3 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">
                   Contact Information
@@ -106,82 +80,43 @@ export default function Contact() {
 
               <div className="space-y-4">
                 {/* Email */}
-                <motion.a
+                <a
                   href={`mailto:${process.env.NEXT_PUBLIC_EMAIL || "gmail_id"}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
+                  className="animate-fade-up-3 flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
                   border border-gray-200 dark:border-neutral-700 transition-all 
                   hover:shadow-lg hover:border-[#EA4335] dark:hover:border-[#EA4335]"
                 >
                   <span className="p-2 w-9 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#EA4335]">
-                    {/* <FiMail className="w-5 h-5" /> */}
-                    <Image
-                                src="/svg/gmail.svg"
-                                alt="Bracket Icon"
-                                height={30}
-                                width={30}
-                              />
+                    <Image src="/svg/gmail.svg" alt="Gmail" height={30} width={30} />
                   </span>
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
                     {process.env.NEXT_PUBLIC_EMAIL || "gmail_id"}
                   </span>
-                </motion.a>
-
-                {/* WhatsApp */}
-                {/* <motion.a
-                  href={`tel:${process.env.NEXT_PUBLIC_PHONE || "phone_number"}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
-                  border border-gray-200 dark:border-neutral-700 transition-all 
-                  hover:shadow-lg hover:border-[#25D366] dark:hover:border-[#25D366]"
-                >
-                  <span className="p-2 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#25D366]">
-                    <FaWhatsapp className="w-5 h-5" />
-                  </span>
-                  <span className="text-neutral-700 dark:text-neutral-300 font-medium">
-                    {process.env.NEXT_PUBLIC_PHONE || "phone_number"}
-                  </span>
-                </motion.a> */}
+                </a>
 
                 {/* LinkedIn */}
-                <motion.a
+                <a
                   href={process.env.NEXT_PUBLIC_LINKEDIN_URL || "linkdin_url"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
+                  className="animate-fade-up-4 flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
                   border border-gray-200 dark:border-neutral-700 transition-all 
                   hover:shadow-lg hover:border-[#0A66C2] dark:hover:border-[#0A66C2]"
                 >
                   <span className="p-2 rounded-lg bg-[rgba(0,0,0,0.05)] text-[#0A66C2]">
-                    {/* <FiLinkedin className="w-5 h-5" /> */}
-                     <Image
-                                src="/svg/linkdin.svg"
-                                alt="Bracket Icon"
-                                height={30}
-                                width={30}
-                              />
+                    <Image src="/svg/linkdin.svg" alt="LinkedIn" height={30} width={30} />
                   </span>
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
                     Sonu Rai
                   </span>
-                </motion.a>
+                </a>
 
                 {/* GitHub */}
-                <motion.a
+                <a
                   href={`https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username"}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.5 }}
-                  className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
+                  className="animate-fade-up-5 flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
                   border border-gray-200 dark:border-neutral-700 transition-all 
                   hover:shadow-lg hover:border-[#333333] dark:hover:border-[#b8b8b8]"
                 >
@@ -191,19 +126,15 @@ export default function Contact() {
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
                     {process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username"}
                   </span>
-                </motion.a>
+                </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* Contact Form */}
-            <motion.form
+            <form
               ref={form}
               onSubmit={sendEmail}
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              viewport={{ once: true }}
-              className="space-y-6 p-8 rounded-2xl border border-violet-200 dark:border-violet-800/50 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl shadow-lg hover:shadow-xl transition-all"
+              className="animate-fade-up-3 space-y-6 p-8 rounded-2xl border border-violet-200 dark:border-violet-800/50 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-xl shadow-lg hover:shadow-xl transition-all"
             >
               <h3 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 mb-6">
                 Send a Message
@@ -255,10 +186,10 @@ export default function Contact() {
               >
                 {loading ? "Sending..." : "Send Message"}
               </Button>
-            </motion.form>
+            </form>
           </div>
-        </motion.div>
-          <Toaster />
+        </div>
+        <Toaster />
       </div>
     </section>
   );
