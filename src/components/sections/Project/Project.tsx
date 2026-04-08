@@ -32,6 +32,22 @@ type CustomProject = Repository & { customImage?: string }
 const customProjects: CustomProject[] = [
   {
     id: 0,
+    name: "Finance Tracker",
+    description: "A personal finance tracker to manage income, expenses, and budgets. Visualize spending patterns with charts and stay on top of your financial goals.",
+    html_url: "https://financetracked.vercel.app",
+    homepage: "https://financetracked.vercel.app",
+    language: "Next.js",
+    created_at: "2026-01-01",
+    updated_at: "2026-04-04",
+    size: 0,
+    customImage: "/Images/finance.png",
+    owner: {
+      login: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12",
+      avatar_url: `https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12"}.png`
+    }
+  },
+  {
+    id: 1,
     name: "IPU Result Portal",
     description: "Access your GGSIPU examination results securely and instantly. Check your academic performance with just your credentials.",
     html_url: "https://ipuresult.vercel.app",
