@@ -19,7 +19,9 @@ export const metadata: Metadata = {
   description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies. Explore Sonu's projects, skills, and professional experience.",
   applicationName: "Sonu Rai Portfolio",
   keywords: [
-    "Sonu", "Sonu Rai", "Sonu Portfolio", "Sonu Developer", "Sonu Full Stack",
+    "Sonu Rai", "Sonu Rai Developer", "Sonu Rai Portfolio", "Sonu Rai Full Stack",
+    "Sonu Rai Web Developer", "Sonu Rai Software Engineer",
+    "Sonu", "Sonu Portfolio", "Sonu Developer", "Sonu Full Stack",
     "Full Stack Developer", "Next.js Developer", "React Developer", "Web Developer",
     "JavaScript Developer", "TypeScript Developer", "Frontend Developer", "Backend Developer",
     "Portfolio", "Web Development", "Software Engineer", "Programmer"
@@ -81,11 +83,18 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Sonu Rai",
-    "alternateName": "Sonu",
+    "givenName": "Sonu",
+    "familyName": "Rai",
+    "alternateName": ["Sonu", "SonuR12"],
     "url": "https://sonurai.vercel.app",
     "jobTitle": "Full Stack Developer",
     "description": "Sonu Rai is a Full Stack Developer specializing in Next.js, React, and modern web technologies",
-    "sameAs": ["https://github.com/SonuR12"]
+    "knowsAbout": ["Next.js", "React", "TypeScript", "JavaScript", "Full Stack Development", "Web Development"],
+    "sameAs": [
+      "https://github.com/SonuR12",
+      "https://www.linkedin.com/in/sonu-rai-r12/",
+      "https://sonurai.vercel.app"
+    ]
   };
 
   const websiteSchema = {
