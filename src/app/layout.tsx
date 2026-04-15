@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Sonu Rai | Full Stack Developer Portfolio",
+  title: "Sonu Rai | Full Stack Developer",
   description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies. Explore Sonu's projects, skills, and professional experience.",
   applicationName: "Sonu Rai",
   keywords: [
