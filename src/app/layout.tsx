@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
   openGraph: {
-    title: "Sonu Rai | Full Stack Developer Portfolio",
+    title: "Sonu Rai | Full Stack Developer",
     description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies. Explore Sonu's projects and professional experience.",
     url: "https://sonurai.vercel.app",
     siteName: "Sonu Rai",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sonu Rai | Full Stack Developer Portfolio",
+    title: "Sonu Rai | Full Stack Developer",
     description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies.",
     images: ["/Images/pic1.png"],
   },
