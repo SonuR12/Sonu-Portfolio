@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Sonu Rai | Full Stack Developer Portfolio",
   description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies. Explore Sonu's projects, skills, and professional experience.",
-  applicationName: "Sonu Rai Portfolio",
+  applicationName: "Sonu Rai",
   keywords: [
     "Sonu Rai", "Sonu Rai Developer", "Sonu Rai Portfolio", "Sonu Rai Full Stack",
     "Sonu Rai Web Developer", "Sonu Rai Software Engineer",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Sonu Rai | Full Stack Developer Portfolio",
     description: "Sonu Rai - Full Stack Developer specializing in Next.js, React, and modern web technologies. Explore Sonu's projects and professional experience.",
     url: "https://sonurai.vercel.app",
-    siteName: "Sonu Rai Portfolio",
+    siteName: "Sonu Rai",
     images: [
       {
         url: "/Images/pic1.png",
@@ -100,7 +100,7 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Sonu Rai Portfolio",
+    "name": "Sonu Rai",
     "alternateName": "Sonu Portfolio",
     "url": "https://sonurai.vercel.app",
     "description": "Portfolio website of Sonu Rai, Full Stack Developer",
