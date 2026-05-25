@@ -54,7 +54,7 @@ const customProjects: CustomProject[] = [
     homepage: "https://ipuresult.vercel.app",
     language: "Next.js",
     created_at: "2026-01-22",
-    updated_at: "2026-02-17",
+    updated_at: "2026-05-25",
     size: 696,
     customImage: "/Images/ipuresult.png",
     owner: {
@@ -222,6 +222,7 @@ export default function Project() {
         readme={readme}
         contributors={contributors}
         repoDetails={repoDetails}
+        customProjectIds={customProjects.map(p => p.id)}
         // id={id}
       />
 

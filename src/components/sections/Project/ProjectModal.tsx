@@ -13,6 +13,7 @@ interface ProjectModalProps {
   readme: string | null;
   contributors: Contributor[];
   repoDetails: { [key: string]: RepoDetails };
+  customProjectIds?: number[];
 }
 
 export default function ProjectModal({
@@ -21,6 +22,7 @@ export default function ProjectModal({
   readme,
   contributors,
   repoDetails,
+  customProjectIds = [],
 }: ProjectModalProps) {
   const [showFullReadme, setShowFullReadme] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -201,7 +203,7 @@ export default function ProjectModal({
 
               {/* Action Buttons */}
               <div className="flex gap-4 mt-4">
-                {active.id !== 0 && (
+                {!customProjectIds.includes(active.id) && (
                   <Button asChild variant="outline">
                     <a
                       href={active.html_url}
