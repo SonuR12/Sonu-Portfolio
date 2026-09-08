@@ -194,6 +194,8 @@ export default function About() {
                 src="/Images/profile_picture1.png"
                 alt="About Sonu Rai"
                 fill
+                sizes="288px"
+                priority
                 className="object-cover hover:scale-105 transition-transform duration-500 relative z-10"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-violet-600/20 to-transparent z-10" />

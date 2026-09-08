@@ -287,6 +287,8 @@ export default function HeroSection() {
                     src="/Images/profile_picture1.png"
                     alt="Main Portfolio"
                     fill
+                    sizes="320px"
+                    priority
                     className="object-cover sm:hover:scale-105 sm:transition-transform sm:duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-violet-600/20 to-transparent" />
@@ -308,6 +310,7 @@ export default function HeroSection() {
                     src="/Images/profile_picture2.png"
                     alt="Portfolio Side 1"
                     fill
+                    sizes="50vw"
                     className="object-cover"
                     priority
                   />
@@ -324,6 +327,7 @@ export default function HeroSection() {
                     src="/Images/profile_picture2.png"
                     alt="Portfolio Side 1"
                     fill
+                    sizes="160px"
                     className="object-cover"
                     priority
                   />
@@ -341,6 +345,7 @@ export default function HeroSection() {
                     src="/Images/profile_picture3.png"
                     alt="Portfolio Side 2"
                     fill
+                    sizes="160px"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-bl from-fuchsia-500/30 to-transparent" />

@@ -12,10 +12,7 @@ export const TracingBeam = ({
   className?: string
 }) => {
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  })
+  const { scrollYProgress } = useScroll()
 
   const contentRef = useRef<HTMLDivElement>(null)
   const [beamHeight, setBeamHeight] = useState(0)
@@ -185,7 +182,7 @@ export const TracingBeam = ({
           </defs>
         </svg>
       </motion.div>
-      <div ref={contentRef}>{children}</div>
+      <div ref={contentRef} className="relative">{children}</div>
     </motion.div>
   )
 }
