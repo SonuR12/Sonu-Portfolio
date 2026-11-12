@@ -201,14 +201,14 @@ export default function HeroSection() {
                   {!isMobile ? (
                     <MovingBorderButton
                       borderRadius="2rem"
-                      className="cursor-pointer hover:text-violet-900 bg-white/80 font-semibold dark:bg-slate-900/60 hover:dark:text-violet-400 text-primary dark:text-white border-neutral-200 dark:border-slate-800 transition-colors duration-200"
+                      className="cursor-pointer hover:text-violet-900 bg-white/80 font-semibold dark:bg-slate-900/60 hover:dark:text-violet-400 text-primary dark:text-white border-neutral-200 dark:border-slate-800"
                       borderClassName="bg-[radial-gradient(#8b5cf6_40%,transparent_60%)]"
                       containerClassName="h-12 w-40"
                     >
                       Download CV
                     </MovingBorderButton>
                   ) : (
-                    <Button className="px-6 py-3 w-40 h-12 rounded-[2rem] text-sm font-semibold bg-transparent dark:bg-slate-900/20 hover:dark:text-violet-400 text-primary dark:text-white border border-neutral-200 dark:border-slate-800 hover:text-violet-700 transition-colors duration-300">
+                    <Button className="px-6 py-3 w-40 h-12 rounded-[2rem] text-sm font-semibold bg-transparent dark:bg-slate-900/20 hover:dark:text-violet-400 text-primary dark:text-white border border-neutral-200 dark:border-slate-800 hover:text-violet-700">
                       Download CV
                     </Button>
                   )}
