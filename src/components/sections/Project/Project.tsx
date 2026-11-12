@@ -92,12 +92,12 @@ export default function Project() {
       try {
         const data = await fetchRepositories(process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username")
         const allProjects = [...customProjects, ...data]
-        console.log("All projects:", allProjects.length, allProjects)
+        // console.log("All projects:", allProjects.length, allProjects)
         setGithubRepoCount(data.length)
         // setTotalRepoCount(allProjects.length)
         setRepos(allProjects)
       } catch (err) {
-        console.error("Error loading repos:", err)
+        // console.error("Error loading repos:", err)
         setRepos(customProjects)
         // setTotalRepoCount(customProjects.length)
       } finally {
@@ -129,7 +129,7 @@ export default function Project() {
           details[repo.id] = repoDetail
         })
       )
-      console.log("Repo details:", details)
+      // console.log("Repo details:", details)
       setRepoDetails(details)
     }
     if (repos.length > 0) loadRepoDetails()
@@ -245,7 +245,7 @@ export default function Project() {
           >
             {currentRepos.map((repo) => {
               const hasImage = repoDetails[repo.id]?.image
-              console.log(`Repo ${repo.name} (${repo.id}):`, hasImage ? "Has image" : "No image", repoDetails[repo.id]?.image)
+              // console.log(`Repo ${repo.name} (${repo.id}):`, hasImage ? "Has image" : "No image", repoDetails[repo.id]?.image)
               
               return (
               <motion.div

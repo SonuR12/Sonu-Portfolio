@@ -61,7 +61,7 @@ export const fetchRepositories = async (username: string): Promise<Repository[]>
     const excluded = ["AA-port", "old-project", "test-repo",]
     return data.filter((repo: Repository) => !excluded.includes(repo.name))
   } catch (err) {
-    console.error("Error fetching repos:", err)
+    // console.error("Error fetching repos:", err)
     return []
   }
 }
@@ -100,7 +100,7 @@ export const fetchRepoDetails = async (repo: Repository): Promise<RepoDetails> =
 
     return { image: imageUrl, fullDescription }
   } catch (error) {
-    console.error(`Error fetching details for ${repo.name}:`, error)
+    // console.error(`Error fetching details for ${repo.name}:`, error)
     return { image: null, fullDescription: repo.description }
   }
 }
