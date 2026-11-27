@@ -88,7 +88,7 @@ const Navbar = () => {
         >
           <nav
             ref={navRef}
-            className="w-fit mx-auto backdrop-blur-lg bg-white/10 dark:bg-black/20 shadow-lg rounded-xl sm:rounded-full border border-white/20 dark:border-white/5 py-1 px-1 sm:px-2 sm:py-1 flex justify-between items-center"
+            className="w-fit mx-auto backdrop-blur-lg bg-white/10 dark:bg-black/20 shadow-lg rounded-xl sm:rounded-full border border-white/20 dark:border-white/5 py-1 px-1 flex justify-between items-center"
           >
             {/* Desktop Navigation */}
             <div className="hidden sm:flex justify-center items-center gap-2 bg-transparent">
@@ -110,14 +110,14 @@ const Navbar = () => {
                   </motion.button>
                 );
               })}
-              <div className="ml-2 mt-1 pl-2 border-l border-violet-200 dark:border-violet-700">
+              <div className="ml-2 pl-2 border-l border-violet-200 dark:border-violet-700">
                 <ThemeToggle />
               </div>
             </div>
 
 
           {/* Mobile Navigation (Hamburger Menu) */}
-          <div className="sm:hidden z-100 flex items-center">
+          <div className="sm:hidden z-100 flex items-center gap-1">
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(true)}
