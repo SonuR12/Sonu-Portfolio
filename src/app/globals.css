@@ -148,6 +148,26 @@
 }
 
 
+/* ── View Transition: circular reveal ── */
+::view-transition,
+::view-transition-group(root),
+::view-transition-image-pair(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  pointer-events: none;
+}
+::view-transition-image-pair(root) { isolation: isolate; }
+::view-transition-old(root) { z-index: 1; animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  z-index: 2;
+  mix-blend-mode: normal;
+  clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  animation: vt-expand 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes vt-expand {
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
 /* Hide the scrollbar */
 * {
   scrollbar-width: none; /* Firefox */
