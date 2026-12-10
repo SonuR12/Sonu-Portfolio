@@ -28,6 +28,13 @@ const floatingObjects = [
 
 // Custom projects (non-GitHub)
 type CustomProject = Repository & { customImage?: string }
+const githubUsername = process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12"
+const featuredRepositories = new Set(
+  (process.env.NEXT_PUBLIC_FEATURED_REPOS || "")
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean)
+)
 
 const customProjects: CustomProject[] = [
   {
@@ -42,8 +49,8 @@ const customProjects: CustomProject[] = [
     size: 696,
     customImage: "/Images/ipuresult.png",
     owner: {
-      login: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12",
-      avatar_url: `https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12"}.png`
+      login: githubUsername,
+      avatar_url: `https://github.com/${githubUsername}.png`
     }
   },
    {
@@ -58,8 +65,8 @@ const customProjects: CustomProject[] = [
     size: 0,
     customImage: "/Images/finance.png",
     owner: {
-      login: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12",
-      avatar_url: `https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12"}.png`
+      login: githubUsername,
+      avatar_url: `https://github.com/${githubUsername}.png`
     }
   }
 ]
@@ -90,7 +97,7 @@ export default function Project() {
   useEffect(() => {
     async function loadRepos() {
       try {
-        const data = await fetchRepositories(process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username")
+        const data = await fetchRepositories(githubUsername)
         const allProjects = [...customProjects, ...data]
         // console.log("All projects:", allProjects.length, allProjects)
         setGithubRepoCount(data.length)
@@ -306,7 +313,14 @@ export default function Project() {
                   )}
                   <CardHeader>
                     <CardTitle className="text-base flex items-center justify-between font-bold group-hover:text-violet-600 dark:text-neutral-200 dark:group-hover:text-violet-400 transition">
-                      {repo.name}
+                      <span className="flex items-center gap-2">
+                        {repo.name}
+                        {featuredRepositories.has(repo.name) && (
+                          <span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700 dark:bg-violet-900/50 dark:text-violet-300">
+                            Featured
+                          </span>
+                        )}
+                      </span>
                       <div>
                         <img
                           src={repo.owner?.avatar_url || "/placeholder.svg"}

@@ -113,7 +113,7 @@ export default function Contact() {
 
                 {/* GitHub */}
                 <a
-                  href={`https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username"}`}
+                  href={`https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12"}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="animate-fade-up-5 flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-neutral-900/40 
@@ -124,7 +124,7 @@ export default function Contact() {
                     <FiGithub className="w-5 h-5" />
                   </span>
                   <span className="text-neutral-700 dark:text-neutral-300 font-medium">
-                    {process.env.NEXT_PUBLIC_GITHUB_USERNAME || "github_username"}
+                    {process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12"}
                   </span>
                 </a>
               </div>

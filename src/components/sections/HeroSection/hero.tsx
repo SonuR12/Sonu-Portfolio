@@ -218,7 +218,7 @@ export default function HeroSection() {
               {/* Social Links */}
               <div className="flex items-center gap-4 pt-4">
                 <a
-                  href="https://github.com/SonuR12"
+                  href={`https://github.com/${process.env.NEXT_PUBLIC_GITHUB_USERNAME || "SonuR12"}`}
                   className="p-2 text-gray-800 hover:text-black dark:text-gray-300 dark:hover:text-white transition"
                   target="_blank"
                   rel="noopener noreferrer"

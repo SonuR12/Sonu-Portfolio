@@ -137,6 +137,15 @@ export default function About() {
       type: "Certificate",
     },
   ];
+  const configuredCertificationCount = Number.parseInt(
+    process.env.NEXT_PUBLIC_CERTIFICATIONS_COUNT || "",
+    10
+  );
+  const certificationCount =
+    Number.isInteger(configuredCertificationCount) &&
+    configuredCertificationCount >= certificates.length
+      ? configuredCertificationCount
+      : certificates.length;
 
   // Scroll-triggered underline for About Me
   const aboutRef = useRef(null);
@@ -283,6 +292,9 @@ export default function About() {
         <div className="space-y-6">
           <h3 className="text-2xl font-bold flex items-center gap-2">
             <FaCertificate /> Certificates
+            <span className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+              ({certificationCount})
+            </span>
           </h3>
           <div className="grid md:grid-cols-3 gap-6">
             {certificates.map((cert, idx) => (
